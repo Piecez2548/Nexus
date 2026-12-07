@@ -1,7 +1,6 @@
 import {
   ChartColumn,
   Wallet,
-  Star,
   PiggyBank,
   Target,
   Landmark,
@@ -38,7 +37,6 @@ export const financeMenus: MenuItem[] = [
   { icon: ChartColumn, labelKey: "nav.financeDashboard", path: "/finance" },
   { icon: Sparkles, labelKey: "nav.aiAnalytics", path: "/ai-analytics" },
   { icon: Wallet, labelKey: "nav.transactions", path: "/transactions" },
-  { icon: Star, labelKey: "nav.favorites", path: "/favorites" },
   { icon: PiggyBank, labelKey: "nav.budget", path: "/budget" },
   { icon: Target, labelKey: "nav.goals", path: "/goals" },
   { icon: Landmark, labelKey: "nav.accountsAndNetWorth", path: "/accounts" },

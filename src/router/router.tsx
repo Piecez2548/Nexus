@@ -8,8 +8,7 @@ import {
   Dashboard,
   FinanceDashboard,
   AiAnalytics,
-  Transactions,
-  Favorites,
+  TransactionsAndFavorites,
   AccountsAndNetWorth,
   Subscriptions,
   CategoriesAndPayees,
@@ -60,11 +59,12 @@ export const appRoutes = [
       },
       {
         path: "transactions",
-        element: <Transactions />,
+        element: <TransactionsAndFavorites />,
       },
       {
+        // Favorites is a tab of the Transactions page; keep old links working.
         path: "favorites",
-        element: <Favorites />,
+        element: <Navigate to="/transactions?tab=favorites" replace />,
       },
       {
         path: "budget",

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Favorites moves into Transactions
+
+- `/transactions` now has two tabs, Transactions and Favorites. The Favorites tab is the existing page unchanged: favorite transactions and the quick-add templates.
+- `/favorites` redirects to `/transactions?tab=favorites`, so old links still work. The Finance menu drops its separate Favorites item (10 to 9 items), in both apps. This completes redesign F (F1 to F3): the Finance menu went from 13 items to 9.
+- No data or store changes. Favorites loads only when its tab is opened.
+
 ## 2026-12-07 — Categories, Merchants and Recipients share one page
 
 - `/categories` is now one page with three tabs, Categories, Merchants and Recipients, built from the existing pages with `PageTabs`.
