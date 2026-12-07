@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Nexus Finance menus focus on money
+
+- In the Nexus Finance app only, the sidebar, mobile More menu and command palette no longer list Executive, Todo, Habits, Schedule, Vault and Workouts. The routes still work if opened directly.
+- The Finance app's Dashboard shows the budget panel at full width instead of the budget/todo/habit/schedule grid. Its AI daily summary skips todos, habits and schedule (`AiDailySummaryPanel includeLife={false}`).
+- The Nexus hub is unchanged and keeps every life menu and panel.
+
 ## 2026-12-07 — Sync no longer reloads every screen on idle passes
 
 - A pull returns the newest row it already has (the cursor is inclusive), so every pass used to rewrite that row and reload every non-empty store, re-rendering the open page every 5 seconds even when nothing changed. Rows whose version matches the local copy are now skipped and don't count as changes.

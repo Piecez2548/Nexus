@@ -12,7 +12,7 @@ import {
 const SECTIONS: { titleKey: string; items: MenuItem[] }[] = [
   { titleKey: "nav.finance", items: secondaryFinanceMenus },
   { titleKey: "nav.personal", items: secondaryPersonalMenus },
-];
+].filter((section) => section.items.length > 0);
 
 interface Props {
   open: boolean;

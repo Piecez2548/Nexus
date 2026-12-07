@@ -26,6 +26,11 @@ import { useDashboard } from "@/features/dashboard/hooks/useDashboard";
 import { useDashboardPeriodStore } from "@/features/dashboard/store/dashboardPeriodStore";
 import { useSpendingInsights } from "@/features/finance/hooks/useSpendingInsights";
 import { useTranslation } from "@/i18n/useTranslation";
+import { APP_TARGET } from "@/config/appTarget";
+
+// Nexus Finance's Dashboard is about money; the Nexus hub also shows the
+// day's todos, habits and schedule.
+const SHOW_LIFE_PANELS = APP_TARGET !== "finance";
 
 export default function Dashboard() {
   const {
@@ -95,20 +100,24 @@ export default function Dashboard() {
               empty gap beside it that read as a layout bug. */}
           <InsightsPanel insights={insights.slice(0, 3)} />
 
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {SHOW_LIFE_PANELS ? (
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              <BudgetPreviewPanel />
+
+              <TodoPreviewPanel />
+
+              <HabitPreviewPanel />
+
+              <SchedulePreviewPanel />
+            </div>
+          ) : (
             <BudgetPreviewPanel />
-
-            <TodoPreviewPanel />
-
-            <HabitPreviewPanel />
-
-            <SchedulePreviewPanel />
-          </div>
+          )}
 
           <div className="grid gap-6 xl:grid-cols-3">
             <RecentTransactionsList transactions={transactions} />
 
-            <AiDailySummaryPanel />
+            <AiDailySummaryPanel includeLife={SHOW_LIFE_PANELS} />
           </div>
         </>
       )}

@@ -125,7 +125,9 @@ export default function Sidebar() {
 
         <NavGroup icon={Wallet} labelKey="nav.finance" items={secondaryFinanceMenus} isActive={isFinanceActive} />
 
-        <NavGroup icon={ListChecks} labelKey="nav.personal" items={secondaryPersonalMenus} isActive={isPersonalActive} />
+        {secondaryPersonalMenus.length > 0 && (
+          <NavGroup icon={ListChecks} labelKey="nav.personal" items={secondaryPersonalMenus} isActive={isPersonalActive} />
+        )}
 
         <NavItem icon={Settings} labelKey="nav.settings" path="/settings" />
 

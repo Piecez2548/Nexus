@@ -21,6 +21,7 @@ import {
   LayoutGrid,
   type LucideIcon,
 } from "lucide-react";
+import { APP_TARGET, type AppTarget } from "@/config/appTarget";
 
 export interface MenuItem {
   icon: LucideIcon;
@@ -52,7 +53,7 @@ export const financeMenus: MenuItem[] = [
   { icon: FileBarChart, labelKey: "nav.reports", path: "/reports" },
 ];
 
-export const personalMenus: MenuItem[] = [
+const allPersonalMenus: MenuItem[] = [
   { icon: LayoutGrid, labelKey: "nav.executive", path: "/executive" },
   { icon: ListChecks, labelKey: "nav.todo", path: "/todo" },
   { icon: Flame, labelKey: "nav.habits", path: "/habits" },
@@ -60,6 +61,14 @@ export const personalMenus: MenuItem[] = [
   { icon: KeyRound, labelKey: "nav.vault", path: "/vault" },
   { icon: Dumbbell, labelKey: "nav.workouts", path: "/workouts" },
 ];
+
+// Nexus Finance keeps its menus on money. The personal pages, their data and
+// their routes stay in place; they are just not offered in this app's menus.
+export function personalMenusFor(target: AppTarget): MenuItem[] {
+  return target === "finance" ? [] : allPersonalMenus;
+}
+
+export const personalMenus: MenuItem[] = personalMenusFor(APP_TARGET);
 
 const DAILY_PATHS = new Set(dailyMenus.map((item) => item.path));
 
