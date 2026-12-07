@@ -20,9 +20,9 @@ export default function DashboardPeriodSelector() {
           type="button"
           onClick={() => setGranularity(value)}
           aria-pressed={granularity === value}
-          className={`rounded-lg px-4 py-1.5 text-sm font-medium transition ${
+          className={`rounded-lg px-3.5 py-1.5 text-sm font-medium transition ${
             granularity === value
-              ? "shadow nexus-primary-action"
+              ? "nexus-primary-action"
               : "text-zinc-600 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-800"
           }`}
         >

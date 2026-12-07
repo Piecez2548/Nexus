@@ -1,4 +1,4 @@
-import { memo, useId, useRef, useState } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 
@@ -14,12 +14,16 @@ import { useAccountStore } from "@/features/finance/store/accountStore";
 import { useCategoryStore } from "@/features/finance/store/categoryStore";
 import { useRecipientProfileStore } from "@/features/finance/store/recipientProfileStore";
 
+const SHORTCUT_HINT =
+  typeof navigator !== "undefined" && /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘K" : "Ctrl K";
+
 function GlobalSearch() {
   const resultsId = useId();
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   const { t } = useTranslation();
   const loadedSearchStores = useRef(false);
   const loadTodos = useTodoStore((state) => state.loadTodos);
@@ -33,6 +37,18 @@ function GlobalSearch() {
   const results = useGlobalSearch(query);
 
   useClickOutside(ref, () => setOpen(false));
+
+  // Ctrl+K / Cmd+K jumps to search from anywhere.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        inputRef.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   function goTo(path: string) {
     setOpen(false);
@@ -62,6 +78,7 @@ function GlobalSearch() {
       />
 
       <input
+        ref={inputRef}
         type="text"
         aria-label={t("topbar.searchPlaceholder")}
         aria-controls={open && query.trim() !== "" ? resultsId : undefined}
@@ -75,8 +92,18 @@ function GlobalSearch() {
           setOpen(true);
         }}
         placeholder={t("topbar.searchPlaceholder")}
-        className="main-search-input w-full rounded-2xl border bg-white dark:bg-zinc-900 py-3 pl-11 pr-4 text-base outline-none transition"
+        aria-keyshortcuts="Control+K Meta+K"
+        className="main-search-input w-full rounded-2xl border bg-white dark:bg-zinc-900 py-3 pl-11 pr-16 text-base outline-none transition"
       />
+
+      {query === "" && (
+        <kbd
+          aria-hidden="true"
+          className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded-md border border-zinc-200 px-1.5 py-0.5 font-sans text-xs text-zinc-500 dark:border-zinc-700 dark:text-zinc-400"
+        >
+          {SHORTCUT_HINT}
+        </kbd>
+      )}
 
       <DropdownPanel
         open={open && query.trim() !== ""}

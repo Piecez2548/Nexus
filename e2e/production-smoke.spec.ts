@@ -8,7 +8,7 @@ test("production preserves anonymous gates and publishes the shared theme", asyn
   await expect(page.locator(".login-page")).toBeVisible();
   expect(new URL(page.url()).pathname).toBe("/projects");
   await expect(page.locator(".login-back")).toHaveText("Nexus All");
-  await expect(page.locator(".login-page")).toHaveCSS("background-color", "rgb(12, 11, 16)");
+  await expect(page.locator(".login-page")).toHaveCSS("background-color", "rgb(11, 13, 30)");
   await expect(page.locator("#lock-pin")).toHaveCount(0);
   const nexusLanding = await request.get(`${origin}/projects`);
   expect(nexusLanding.headers()["x-frame-options"]).toBe("DENY");

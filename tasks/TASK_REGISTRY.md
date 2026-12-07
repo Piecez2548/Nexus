@@ -12,7 +12,17 @@ The user reported the whole-device slip scanner was not working, prompting a sco
 
 Validation evidence: `npm run build` passed; `npx vitest run src/features/finance/slipScanner` passed 94 files / 476 tests; focused flow/hooks/media/OCR tests passed 7 files / 38 tests; TopBar/i18n passed 2 files / 13 tests; scoped Oxlint/ESLint passed; `npx cap sync android` passed. Android `assembleDebug` repeatedly failed before task configuration with `java.io.IOException: Unable to establish loopback connection`; no APK or post-change physical scan is claimed. Real-slip OCR accuracy and browser directory behavior remain unverified. Full record: [docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md](../docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md).
 
-**Last Updated:** 2026-11-14
+**Last Updated:** 2026-12-07
+
+## Phase 2 visual redesign — 2026-12-07
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| Navy/violet palette and summary cards | In review | PR #34 |
+| Dashboard layout from the reference image | In review | PR #35 |
+| Shell: profile/XP card, Ctrl/⌘K search, initial avatar | In review | PR #36 |
+| Carry the theme to the remaining pages | In review | PR #37; light/dark checked on main pages |
+| Phone/APK check on the new theme | Planned | |
 
 ## Slip scanner, sync and Android — 2026-11-13 to 2026-11-14
 
