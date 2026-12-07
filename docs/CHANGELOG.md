@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Workouts loads the map on demand
+
+- The workout route map (Leaflet, about 145 KB) now loads only when a route is shown, through `LazyWorkoutRouteMap`. The Workouts page chunk drops from 190 KB to 37 KB (gzip 55 KB to 10 KB). While the map loads, a placeholder of the same height holds its place.
+- Checked the startup `asyncState` chunk: it is Dexie and the app lock, both needed at startup, so it stays.
+
 ## 2026-12-07 — Favorites moves into Transactions
 
 - `/transactions` now has two tabs, Transactions and Favorites. The Favorites tab is the existing page unchanged: favorite transactions and the quick-add templates.
