@@ -6,7 +6,7 @@
 
 Shared, cross-feature UI lives under `src/components/` — nothing here is specific to one domain module. Feature-specific components (e.g. `TransactionForm.tsx`, `TradeDrawer.tsx`) live inside their own `src/features/<name>/components/` instead and are documented in [MODULES.md](MODULES.md). Everything below was read in full to confirm its actual props and usage, not inferred from naming.
 
-## Shared Components — `src/components/ui/` (21 components)
+## Shared Components — `src/components/ui/` (22 components)
 
 ### Cards & Data Display
 
