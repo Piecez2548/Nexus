@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Nexus Finance menus focus on money
+
+- In the Nexus Finance app only, the sidebar, mobile More menu and command palette no longer list Executive, Todo, Habits, Schedule, Vault and Workouts. The routes still work if opened directly.
+- The Finance app's Dashboard shows the budget panel at full width instead of the budget/todo/habit/schedule grid. Its AI daily summary skips todos, habits and schedule (`AiDailySummaryPanel includeLife={false}`).
+- The Nexus hub is unchanged and keeps every life menu and panel.
+
 ## 2026-11-22 — Dependency security updates
 
 - `npm audit` went from 12 advisories (3 high) to 0: vitest and @vitest/coverage-v8 to 4.1.12, plus `overrides` for undici, fast-uri, serialize-javascript, glob, minimatch and brace-expansion in the build-tool chains. `@testing-library/dom` is now an explicit dev dependency because installs need `--legacy-peer-deps` (npm's peer-set bug).

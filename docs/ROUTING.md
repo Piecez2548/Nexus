@@ -48,6 +48,8 @@ financeMenus: MenuItem[]   // 13 items — financeDashboard, aiAnalytics, transa
 personalMenus: MenuItem[]  // 6 items — executive, todo, habits, schedule, vault, workouts
 ```
 
+`personalMenus` is `personalMenusFor(APP_TARGET)`: all 6 items in the Nexus hub, empty in the Nexus Finance app (`VITE_APP_TARGET=finance`). The sidebar and the mobile menu hide a group that has no items, so the Finance app shows no personal group. The personal routes still exist in both apps; only the menus change.
+
 Neither the sidebar nor the mobile menu links to the external Nexus Tools site any more; it is reachable from the Project Hub.
 
 `MenuItem = { icon: LucideIcon, labelKey: string, path: string }`.

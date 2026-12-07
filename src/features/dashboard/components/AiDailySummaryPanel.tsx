@@ -42,7 +42,12 @@ const FOCUS_BOX_CLASS: Record<DailySummaryTone, string> = {
   neutral: "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300",
 };
 
-export default function AiDailySummaryPanel() {
+interface Props {
+  /** Include todos, habits and schedule. Nexus Finance shows money only. */
+  includeLife?: boolean;
+}
+
+export default function AiDailySummaryPanel({ includeLife = true }: Props) {
   const { transactions } = useTransactionStore();
   const { todos, loadTodos } = useTodoStore();
   const { habits, loadHabits } = useHabitStore();
@@ -51,14 +56,19 @@ export default function AiDailySummaryPanel() {
   const { t } = useTranslation();
 
   useEffect(() => {
+    if (!includeLife) return;
     loadTodos();
     loadHabits();
     loadItems();
-  }, [loadTodos, loadHabits, loadItems]);
+  }, [includeLife, loadTodos, loadHabits, loadItems]);
 
   const summary = useMemo(
-    () => computeDailySummary({ transactions, todos, habits, scheduleItems, now }),
-    [transactions, todos, habits, scheduleItems, now]
+    () => computeDailySummary(
+      includeLife
+        ? { transactions, todos, habits, scheduleItems, now }
+        : { transactions, todos: [], habits: [], scheduleItems: [], now }
+    ),
+    [includeLife, transactions, todos, habits, scheduleItems, now]
   );
 
   return (
