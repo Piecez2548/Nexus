@@ -6,8 +6,6 @@ import {
   Target,
   Landmark,
   Tags,
-  Store,
-  Users,
   ListChecks,
   LayoutDashboard,
   Flame,
@@ -45,9 +43,7 @@ export const financeMenus: MenuItem[] = [
   { icon: Target, labelKey: "nav.goals", path: "/goals" },
   { icon: Landmark, labelKey: "nav.accountsAndNetWorth", path: "/accounts" },
   { icon: Repeat, labelKey: "nav.subscriptions", path: "/subscriptions" },
-  { icon: Tags, labelKey: "nav.categories", path: "/categories" },
-  { icon: Store, labelKey: "nav.merchants", path: "/merchants" },
-  { icon: Users, labelKey: "nav.recipients", path: "/recipients" },
+  { icon: Tags, labelKey: "nav.categoriesAndPayees", path: "/categories" },
   { icon: FileBarChart, labelKey: "nav.reports", path: "/reports" },
 ];
 

@@ -24,9 +24,9 @@ The Main routes below are children of the root MainRoute. `/projects` and `/proj
 | `/accounts` | `AccountsAndNetWorth` (tabs: Accounts, Net Worth via `?tab=net-worth`) | Finance |
 | `/net-worth` | redirects to `/accounts?tab=net-worth` | Finance |
 | `/subscriptions` | `Subscriptions` | Finance |
-| `/categories` | `Categories` | Finance |
-| `/merchants` | `Merchants` | Finance |
-| `/recipients` | `RecipientProfiles` | Finance |
+| `/categories` | `CategoriesAndPayees` (tabs: Categories, Merchants via `?tab=merchants`, Recipients via `?tab=recipients`) | Finance |
+| `/merchants` | redirects to `/categories?tab=merchants` | Finance |
+| `/recipients` | redirects to `/categories?tab=recipients` | Finance |
 | `/reports` | `Reports` | Finance |
 | `/executive` | `ExecutiveDashboard` | Personal |
 | `/todo` | `Todo` | Personal |
@@ -44,7 +44,7 @@ The Main routes below are children of the root MainRoute. `/projects` and `/proj
 `src/layouts/navItems.ts` exports the daily-use array plus two grouped arrays consumed by both the desktop sidebar and the mobile "more" menu (the Trading group and its `/trading/*` routes were removed on 2026-11-11):
 
 ```ts
-financeMenus: MenuItem[]   // 12 items — financeDashboard, aiAnalytics, transactions, favorites, budget, goals, accountsAndNetWorth, subscriptions, categories, merchants, recipients, reports
+financeMenus: MenuItem[]   // 10 items — financeDashboard, aiAnalytics, transactions, favorites, budget, goals, accountsAndNetWorth, subscriptions, categoriesAndPayees, reports
 personalMenus: MenuItem[]  // 6 items — executive, todo, habits, schedule, vault, workouts
 ```
 
