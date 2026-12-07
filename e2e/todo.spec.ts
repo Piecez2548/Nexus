@@ -85,7 +85,8 @@ test.describe("todo lifecycle", () => {
     await page.getByRole("button", { name: "Mark งานทดสอบ as done" }).click();
 
     await page.getByRole("button", { name: "Level and streak" }).click();
-    await expect(page.getByText("20 / 100 XP")).toBeVisible();
-    await expect(page.getByText("1 day streak")).toBeVisible();
+    const levelPanel = page.getByRole("region", { name: "Level and streak" });
+    await expect(levelPanel.getByText("20 / 100 XP")).toBeVisible();
+    await expect(levelPanel.getByText("1 day streak")).toBeVisible();
   });
 });

@@ -16,6 +16,7 @@ import UpcomingBillsWarning from "@/features/dashboard/components/UpcomingBillsW
 import WeeklyDigestCard from "@/features/automation/components/WeeklyDigestCard";
 import InsightsPanel from "@/features/finance/components/InsightsPanel";
 import LoadingState from "@/components/ui/LoadingState";
+import InfoTooltip from "@/components/ui/InfoTooltip";
 import ErrorState from "@/components/ui/ErrorState";
 
 import { useTransactionStore } from "@/features/finance/store/transactionStore";
@@ -51,6 +52,7 @@ export default function Dashboard() {
     expense,
     saving,
     changes,
+    trends,
   } = useDashboard(new Date(), granularity);
 
   const insights = useSpendingInsights();
@@ -62,16 +64,30 @@ export default function Dashboard() {
     loadCategories();
   }, [loadTransactions, loadBudgets, loadCategories]);
 
+  const financeColumn = (
+    <div className="min-w-0 space-y-6">
+      <CashFlowSection granularity={granularity} />
+      <RecentTransactionsList transactions={transactions} />
+    </div>
+  );
+
   return (
-    <div className="nexus-dashboard space-y-8">
+    <div className="nexus-dashboard space-y-6">
 
       <DashboardHeader onAddTransaction={() => openTransactionDrawer()} />
-
-      <DashboardPeriodSelector />
 
       <BackupReminderCard transactionCount={transactions.length} />
 
       <WeeklyDigestCard />
+
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h2 className="flex items-center gap-2 text-lg font-semibold">
+          {t("dashboard.financeOverview")}
+          <InfoTooltip text={t("dashboard.financeOverviewInfo")} />
+        </h2>
+
+        <DashboardPeriodSelector />
+      </div>
 
       {error ? (
         <ErrorState message={error} onRetry={loadTransactions} />
@@ -87,35 +103,33 @@ export default function Dashboard() {
             expense={expense}
             saving={saving}
             changes={changes}
+            trends={trends}
             granularity={granularity}
           />
 
-          <CashFlowSection granularity={granularity} />
+          {SHOW_LIFE_PANELS ? (
+            <div className="grid gap-6 xl:grid-cols-3">
+              <div className="min-w-0 xl:col-span-2">{financeColumn}</div>
+
+              <div className="grid content-start gap-6 md:grid-cols-2 xl:grid-cols-1">
+                <TodoPreviewPanel />
+
+                <HabitPreviewPanel />
+              </div>
+            </div>
+          ) : (
+            financeColumn
+          )}
 
           {/* Capped so a burst of insight rules firing at once (e.g. several
               categories over budget the same month) can't make this section
-              grow unbounded — kept short, not a dominant section, per
-              explicit feedback that it was pushing everything below it too
-              far down. Full-width (not half): a half-width panel left an
-              empty gap beside it that read as a layout bug. */}
+              grow unbounded — kept short, not a dominant section. */}
           <InsightsPanel insights={insights.slice(0, 3)} />
 
-          {SHOW_LIFE_PANELS ? (
-            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-              <BudgetPreviewPanel />
-
-              <TodoPreviewPanel />
-
-              <HabitPreviewPanel />
-
-              <SchedulePreviewPanel />
-            </div>
-          ) : (
+          <div className={`grid gap-6 md:grid-cols-2 ${SHOW_LIFE_PANELS ? "xl:grid-cols-3" : ""}`}>
             <BudgetPreviewPanel />
-          )}
 
-          <div className="grid gap-6 xl:grid-cols-3">
-            <RecentTransactionsList transactions={transactions} />
+            {SHOW_LIFE_PANELS && <SchedulePreviewPanel />}
 
             <AiDailySummaryPanel includeLife={SHOW_LIFE_PANELS} />
           </div>

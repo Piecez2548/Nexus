@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useTransactionStore } from "@/features/finance/store/transactionStore";
 import { getDashboardPeriodRange, getPreviousDashboardPeriodRange, type DashboardPeriodGranularity } from "@/features/dashboard/utils/dashboardPeriodRange";
 import { cumulativeBalanceAsOf, monthKey, pctChange, sumByType } from "@/features/finance/utils/cashFlowMath";
+import { buildSummarySparklines } from "@/features/dashboard/utils/summarySparklines";
 
 // `granularity` defaults to "month" so any caller that doesn't opt into the
 // Dashboard page's day/month/year selector (e.g. the separate Finance
@@ -48,6 +49,8 @@ export function useDashboard(now = new Date(), granularity: DashboardPeriodGranu
         current: { income, expense, saving },
         previous: { income: prevIncome, expense: prevExpense, saving: prevSaving },
       },
+      // The last seven periods of each figure, for the cards' trend lines.
+      trends: buildSummarySparklines(transactions, granularity, now),
     };
   }, [transactions, now, granularity]);
 }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-07 — Phase 2 redesign (PRs #34 to #38)
+
+- **Palette and cards (#34).** Dark mode moves to deep navy with a violet accent (`#7357ff`). The zinc and brand ramps are remapped in `nexusTheme.css`, so every page picks it up without per-component changes. Summary cards gain trend lines. Light, System and Mono themes are kept.
+- **Dashboard layout (#35).** Greeting hero, an income/expense bar chart with a donut legend, todo due chips, a 7-day habit row and a recent-transactions table. AI tone boxes that were dark-only gain light variants.
+- **Shell (#36).** The sidebar footer shows a profile card with level and XP progress (`SidebarProfileCard`). Ctrl/⌘K focuses the global search, which shows the shortcut hint. The user menu shows an initial avatar.
+- **Remaining pages (#37).** Error boxes in the finance tables and `ErrorState` gain light variants. Light mode darkens dark-tuned status text that has no light variant. `PageTabs` uses the same accent selected style as the sidebar.
+- No data, store or route changes. Merged to `main` on 2026-12-08.
+
 ## 2026-12-07 — Docs sync for the Finance redesign
 
 - Roadmap, Technical Debt, Task Registry, Decisions and the Component Library now record redesign steps A, B, C and F, the shared `PageTabs` component, and what is still Planned (translation split, Phase 2 visual redesign). Docs only; no code changes.

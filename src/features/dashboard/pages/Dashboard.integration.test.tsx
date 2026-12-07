@@ -45,13 +45,17 @@ describe("Dashboard (real data flow)", () => {
     expect(await screen.findByText("Salary")).toBeInTheDocument();
     expect(screen.getByText("Groceries")).toBeInTheDocument();
 
-    // Amounts appear once in the summary cards and once in the recent-transactions row.
-    expect(screen.getAllByText("฿30,000")).toHaveLength(2);
+    // Amounts appear once in the summary cards; the recent-transactions row
+    // shows the same amount signed (+ income, − expense).
+    expect(screen.getAllByText("฿30,000")).toHaveLength(1);
+    expect(screen.getByText("+฿30,000")).toBeInTheDocument();
     expect(screen.getAllByText("฿28,000")).toHaveLength(2);
+    expect(screen.getByText("−฿2,000")).toBeInTheDocument();
 
-    // "฿2,000" appears a third time as the pie chart's centered total (the
-    // only expense category, so the category total equals the grand total).
-    expect(screen.getAllByText("฿2,000")).toHaveLength(3);
+    // Unsigned "฿2,000" is the expense card, then (once the chart loads) the
+    // pie chart's centered total and its legend row (the only expense
+    // category, so the category total equals the grand total).
+    await waitFor(() => expect(screen.getAllByText("฿2,000")).toHaveLength(3), { timeout: 10_000 });
 
     // Pie chart and category breakdown should no longer show the empty state.
     expect(screen.queryByText("No expense data yet")).not.toBeInTheDocument();

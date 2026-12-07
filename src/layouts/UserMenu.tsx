@@ -32,7 +32,13 @@ function UserMenu() {
         aria-label={t("topbar.userMenu")}
         className="flex min-h-11 min-w-11 items-center gap-3 rounded-xl px-3 py-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-900"
       >
-        <UserCircle2 size={34} />
+        {displayName ? (
+          <span aria-hidden="true" className="main-avatar grid h-9 w-9 place-items-center rounded-full text-sm font-semibold">
+            {displayName.charAt(0).toUpperCase()}
+          </span>
+        ) : (
+          <UserCircle2 size={34} />
+        )}
 
         <div className="hidden max-w-32 break-words text-left md:block">
           <p className="text-sm font-semibold">{displayName || t("nav.personal")}</p>

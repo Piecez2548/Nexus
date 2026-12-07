@@ -16,7 +16,7 @@ test.describe("Nexus All theme alignment", () => {
         await page.evaluate(() => document.fonts.ready);
         expect(await shell.evaluate(el => getComputedStyle(el).fontFamily)).toContain("Manrope");
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-        if (theme === "dark") await expect(shell).toHaveCSS("background-color", "rgb(12, 11, 16)");
+        if (theme === "dark") await expect(shell).toHaveCSS("background-color", "rgb(11, 13, 30)");
         if (theme === "light") await expect(shell).toHaveCSS("background-color", "rgb(247, 245, 250)");
         if (width === 1280) {
           const box = await page.getByRole("switch").boundingBox();
@@ -36,7 +36,7 @@ test.describe("Nexus All theme alignment", () => {
     await page.addInitScript(() => localStorage.setItem("nexus-app-settings", JSON.stringify({ state: { themeMode: "system" }, version: 0 })));
     await page.goto("/dashboard");
     await expect(page.locator("html")).toHaveClass(/dark/);
-    await expect(page.locator(".nexus-main")).toHaveCSS("background-color", "rgb(12, 11, 16)");
+    await expect(page.locator(".nexus-main")).toHaveCSS("background-color", "rgb(11, 13, 30)");
     await page.getByRole("button", { name: "Toggle dark mode", exact: true }).click();
     await expect(page.locator("html")).not.toHaveClass(/dark/);
     await expect(page.locator(".nexus-main")).toHaveCSS("background-color", "rgb(247, 245, 250)");
@@ -46,7 +46,7 @@ test.describe("Nexus All theme alignment", () => {
 for (const mode of ["dark", "light", "mono"] as const) {
   test(`all routes inherit the shared palette in ${mode}`, async ({ page }) => {
     await page.addInitScript(themeMode => localStorage.setItem("nexus-app-settings", JSON.stringify({ state: { themeMode }, version: 0 })), mode);
-    const expected = mode === "dark" ? "rgb(12, 11, 16)" : mode === "light" ? "rgb(247, 245, 250)" : "rgb(250, 250, 250)";
+    const expected = mode === "dark" ? "rgb(11, 13, 30)" : mode === "light" ? "rgb(247, 245, 250)" : "rgb(250, 250, 250)";
     for (const route of ["/projects", "/dashboard", "/finance", "/budget", "/todo", "/habits", "/schedule", "/vault", "/workouts", "/settings", "/missing-page"]) {
       await page.goto(route);
       const surface = page.locator(route === "/projects" ? ".project-hub" : ".nexus-main");
@@ -68,10 +68,10 @@ for (const width of [390, 1280]) {
     });
     await page.goto("/dashboard");
     await expect(page.locator("#lock-pin")).toBeVisible();
-    await expect(page.locator("#lock-pin")).toHaveCSS("background-color", "rgb(12, 11, 16)");
-    await expect(page.locator(".nexus-auth-backdrop")).toHaveCSS("background-color", "rgb(12, 11, 16)");
-    await expect(page.locator(".nexus-auth-panel h1")).toHaveCSS("color", "rgb(244, 241, 248)");
-    await expect(page.locator('.nexus-auth-panel button[type="submit"]')).toHaveCSS("background-color", "rgb(182, 154, 255)");
+    await expect(page.locator("#lock-pin")).toHaveCSS("background-color", "rgb(11, 13, 30)");
+    await expect(page.locator(".nexus-auth-backdrop")).toHaveCSS("background-color", "rgb(11, 13, 30)");
+    await expect(page.locator(".nexus-auth-panel h1")).toHaveCSS("color", "rgb(238, 240, 251)");
+    await expect(page.locator('.nexus-auth-panel button[type="submit"]')).toHaveCSS("background-color", "rgb(115, 87, 255)");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: testInfo.outputPath(`pin-${width}.png`), fullPage: true, animations: "disabled" });
     await page.goto("/projects");

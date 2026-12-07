@@ -14,6 +14,16 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 
 **Last Updated:** 2026-12-07
 
+## Phase 2 visual redesign — 2026-12-07
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| Navy/violet palette and summary cards | Done | PR #34 |
+| Dashboard layout from the reference image | Done | PR #35 |
+| Shell: profile/XP card, Ctrl/⌘K search, initial avatar | Done | PR #36 |
+| Carry the theme to the remaining pages | Done | PR #37; light/dark checked on main pages |
+| Phone/APK check on the new theme | Planned | |
+
 ## Finance redesign, Phase 0 follow-ups — 2026-12-07
 
 Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
@@ -30,7 +40,7 @@ Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
 | F2 — Categories + Merchants + Recipients tabs | Done | PR #30 |
 | F3 — Favorites as a Transactions tab | Done | PR #31; Finance menu 13 → 9 items |
 | Workouts route map loads on demand | In review | PR #32; Workouts chunk 190 → 37 KB |
-| Phase 2 Finance visual/UX redesign | Planned | Needs design agreement |
+| Phase 2 visual redesign | Done | See the section above |
 
 ## Slip scanner, sync and Android — 2026-11-13 to 2026-11-14
 

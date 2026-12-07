@@ -37,8 +37,8 @@ const HIGHLIGHT_TEXT_CLASS: Record<DailySummaryTone, string> = {
 // Mirrors AiInsightsPanel.tsx's tone-box classes (src/features/finance/aiAnalytics/components/AiInsightsPanel.tsx)
 // so the two "AI"-flavored panels in this app feel like one system.
 const FOCUS_BOX_CLASS: Record<DailySummaryTone, string> = {
-  warning: "border-amber-900/40 bg-amber-950/20 text-amber-300",
-  positive: "border-green-900/40 bg-green-950/20 text-green-300",
+  warning: "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-300",
+  positive: "border-green-200 bg-green-50 text-green-800 dark:border-green-900/40 dark:bg-green-950/20 dark:text-green-300",
   neutral: "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300",
 };
 

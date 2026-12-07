@@ -36,7 +36,7 @@ export default function AiInsightsPanel({ insights }: Props) {
               key={insight.id}
               className={`rounded-xl border px-4 py-3 text-sm ${
                 insight.severity === "warning"
-                  ? "border-amber-900/40 bg-amber-950/20 text-amber-300"
+                  ? "border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-300"
                   : "border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-zinc-600 dark:text-zinc-300"
               }`}
             >

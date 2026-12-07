@@ -9,6 +9,7 @@ import SummaryCard from "@/components/ui/SummaryCard";
 import InfoTooltip from "@/components/ui/InfoTooltip";
 import { useTranslation } from "@/i18n/useTranslation";
 import type { DashboardPeriodGranularity } from "@/features/dashboard/utils/dashboardPeriodRange";
+import type { SummarySparklines } from "@/features/dashboard/utils/summarySparklines";
 
 interface Changes {
   balance: number | null;
@@ -27,6 +28,7 @@ interface Props {
   // omitted (e.g. the separate Finance Dashboard page), every card's change
   // caption stays "vs last month" — its original, unchanged behavior.
   granularity?: DashboardPeriodGranularity;
+  trends?: SummarySparklines;
 }
 
 const PERIOD_CHANGE_LABEL_KEYS: Record<DashboardPeriodGranularity, string> = {
@@ -42,12 +44,13 @@ export default function SummaryCardsGrid({
   saving,
   changes,
   granularity,
+  trends,
 }: Props) {
   const { t } = useTranslation();
   const periodChangeLabel = t(granularity ? PERIOD_CHANGE_LABEL_KEYS[granularity] : "dashboard.vsLastMonth");
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
 
       <SummaryCard
         title={t("dashboard.income")}
@@ -57,6 +60,7 @@ export default function SummaryCardsGrid({
         change={changes?.income}
         changeLabel={periodChangeLabel}
         info={<InfoTooltip text={t("dashboard.info.income")} align="left" />}
+        trend={trends?.income}
       />
 
       <SummaryCard
@@ -68,6 +72,7 @@ export default function SummaryCardsGrid({
         changeLabel={periodChangeLabel}
         invertChange
         info={<InfoTooltip text={t("dashboard.info.expense")} align="left" />}
+        trend={trends?.expense}
       />
 
       <SummaryCard
@@ -77,6 +82,7 @@ export default function SummaryCardsGrid({
         icon={<Wallet size={22} />}
         change={changes?.balance}
         info={<InfoTooltip text={t("dashboard.info.balance")} align="left" />}
+        trend={trends?.balance}
       />
 
       <SummaryCard
@@ -87,6 +93,7 @@ export default function SummaryCardsGrid({
         change={changes?.saving}
         changeLabel={periodChangeLabel}
         info={<InfoTooltip text={t("dashboard.info.savings")} />}
+        trend={trends?.saving}
       />
 
     </div>

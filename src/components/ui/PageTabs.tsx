@@ -68,7 +68,7 @@ export default function PageTabs({ label, tabs }: PageTabsProps) {
               onClick={() => select(index)}
               className={`rounded-lg px-4 py-2 text-sm font-medium transition ${
                 selected
-                  ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                  ? "main-nav-active"
                   : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
               }`}
             >
