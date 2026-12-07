@@ -51,6 +51,7 @@ export default function Dashboard() {
     expense,
     saving,
     changes,
+    trends,
   } = useDashboard(new Date(), granularity);
 
   const insights = useSpendingInsights();
@@ -87,6 +88,7 @@ export default function Dashboard() {
             expense={expense}
             saving={saving}
             changes={changes}
+            trends={trends}
             granularity={granularity}
           />
 

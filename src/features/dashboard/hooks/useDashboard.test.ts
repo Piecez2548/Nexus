@@ -29,6 +29,12 @@ describe("useDashboard", () => {
         current: { income: 0, expense: 0, saving: 0 },
         previous: { income: 0, expense: 0, saving: 0 },
       },
+      trends: {
+        income: [0, 0, 0, 0, 0, 0, 0],
+        expense: [0, 0, 0, 0, 0, 0, 0],
+        saving: [0, 0, 0, 0, 0, 0, 0],
+        balance: [0, 0, 0, 0, 0, 0, 0],
+      },
     });
   });
 
