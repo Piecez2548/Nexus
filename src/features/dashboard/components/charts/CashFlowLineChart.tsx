@@ -4,8 +4,8 @@ import {
     XAxis,
     YAxis,
     Tooltip,
-    LineChart,
-    Line
+    BarChart,
+    Bar
 } from "recharts";
 import { format, parse } from "date-fns";
 import { ChartNoAxesCombined } from "lucide-react";
@@ -45,6 +45,14 @@ interface Props {
     granularity?: DashboardPeriodGranularity;
 }
 
+// Short axis labels: 12500 -> "12.5k", 1200000 -> "1.2M".
+function compactBaht(value: number): string {
+    const abs = Math.abs(value);
+    if (abs >= 1_000_000) return `${Number((value / 1_000_000).toFixed(1))}M`;
+    if (abs >= 1_000) return `${Number((value / 1_000).toFixed(1))}k`;
+    return String(value);
+}
+
 export default function CashFlowLineChart({ granularity }: Props) {
     const daily = useChartData(new Date(), granularity);
     const { t } = useTranslation();
@@ -66,16 +74,29 @@ export default function CashFlowLineChart({ granularity }: Props) {
     }));
 
     return (
-        <ResponsiveContainer width="100%" height={320}>
-            <LineChart data={data}>
+        <ResponsiveContainer width="100%" height={280}>
+            <BarChart data={data} barGap={2} barCategoryGap="22%">
 
-                <CartesianGrid stroke="#333"/>
+                <CartesianGrid vertical={false} stroke="var(--nexus-line)" strokeDasharray="3 4"/>
 
-                <XAxis dataKey="date"/>
+                <XAxis
+                    dataKey="date"
+                    tickLine={false}
+                    axisLine={false}
+                    tick={{ fill: "var(--nexus-muted)", fontSize: 12 }}
+                    minTickGap={12}
+                />
 
-                <YAxis/>
+                <YAxis
+                    tickLine={false}
+                    axisLine={false}
+                    width={48}
+                    tick={{ fill: "var(--nexus-muted)", fontSize: 12 }}
+                    tickFormatter={compactBaht}
+                />
 
                 <Tooltip
+                    cursor={{ fill: "var(--nexus-line)", opacity: 0.35 }}
                     content={
                         <CashFlowTooltip
                             incomeLabel={t("dashboard.income")}
@@ -85,25 +106,23 @@ export default function CashFlowLineChart({ granularity }: Props) {
                     }
                 />
 
-                <Line
-                    type="monotone"
+                <Bar
                     dataKey="income"
                     name={t("dashboard.income")}
-                    stroke="#22c55e"
-                    strokeWidth={2}
-                    dot={{ r: 3 }}
+                    fill="#22c55e"
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={14}
                 />
 
-                <Line
-                    type="monotone"
+                <Bar
                     dataKey="expense"
                     name={t("dashboard.expense")}
-                    stroke="#ef4444"
-                    strokeWidth={2}
-                    dot={{ r: 3 }}
+                    fill="#ef4444"
+                    radius={[4, 4, 0, 0]}
+                    maxBarSize={14}
                 />
 
-            </LineChart>
+            </BarChart>
         </ResponsiveContainer>
     );
 }

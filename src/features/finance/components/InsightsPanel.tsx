@@ -21,7 +21,7 @@ export default function InsightsPanel({ insights }: Props) {
         {insights.map((insight) => (
           <div
             key={insight.id}
-            className="rounded-xl border border-amber-900/40 bg-amber-950/20 px-4 py-3 text-sm text-amber-300"
+            className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/40 dark:bg-amber-950/20 dark:text-amber-300"
           >
             {t(insight.key, insight.params)}
           </div>
