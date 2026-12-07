@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-07 — Docs sync for the Finance redesign
+
+- Roadmap, Technical Debt, Task Registry, Decisions and the Component Library now record redesign steps A, B, C and F, the shared `PageTabs` component, and what is still Planned (translation split, Phase 2 visual redesign). Docs only; no code changes.
+
 ## 2026-12-07 — Favorites moves into Transactions
 
 - `/transactions` now has two tabs, Transactions and Favorites. The Favorites tab is the existing page unchanged: favorite transactions and the quick-add templates.

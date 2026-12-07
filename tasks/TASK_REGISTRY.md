@@ -12,7 +12,25 @@ The user reported the whole-device slip scanner was not working, prompting a sco
 
 Validation evidence: `npm run build` passed; `npx vitest run src/features/finance/slipScanner` passed 94 files / 476 tests; focused flow/hooks/media/OCR tests passed 7 files / 38 tests; TopBar/i18n passed 2 files / 13 tests; scoped Oxlint/ESLint passed; `npx cap sync android` passed. Android `assembleDebug` repeatedly failed before task configuration with `java.io.IOException: Unable to establish loopback connection`; no APK or post-change physical scan is claimed. Real-slip OCR accuracy and browser directory behavior remain unverified. Full record: [docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md](../docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md).
 
-**Last Updated:** 2026-11-14
+**Last Updated:** 2026-12-07
+
+## Finance redesign, Phase 0 follow-ups — 2026-12-07
+
+Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| A — Idle sync stops reloading every store | Done | PR #24 |
+| B — Lazy Dashboard charts and `LazyMotion` | Done | PR #25, PR #28; startup 379 → 354 KB gzip |
+| B — Load only the active language | Planned | About 28 KB gzip; needs async dictionary loading |
+| C — Finance app hides hub menus and panels | Done | PR #26 |
+| D — Merge Finance Dashboard into Dashboard | Won't do | Nexus is a whole-life hub |
+| E — Trim AI Analytics | Won't do | All 13 sections kept |
+| F1 — Accounts + Net Worth tabs | Done | PR #29, shared `PageTabs` |
+| F2 — Categories + Merchants + Recipients tabs | Done | PR #30 |
+| F3 — Favorites as a Transactions tab | Done | PR #31; Finance menu 13 → 9 items |
+| Workouts route map loads on demand | In review | PR #32; Workouts chunk 190 → 37 KB |
+| Phase 2 Finance visual/UX redesign | Planned | Needs design agreement |
 
 ## Slip scanner, sync and Android — 2026-11-13 to 2026-11-14
 

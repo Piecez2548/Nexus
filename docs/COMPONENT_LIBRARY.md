@@ -1,6 +1,6 @@
 # Component Library
 
-**Last Updated:** 2026-08-18
+**Last Updated:** 2026-12-07
 
 ## Overview
 
@@ -58,6 +58,7 @@ Shared, cross-feature UI lives under `src/components/` — nothing here is speci
 | Component | Props | Purpose | Used by |
 |---|---|---|---|
 | `ThemeToggleSwitch` | *(none)* | iOS-style dark/light toggle | 1 place (`Sidebar`) |
+| `PageTabs` | `label`, `tabs: { id, label, content }[]` | Joins several pages into one tabbed page. The open tab lives in `?tab=` (the first tab has none); ARIA tab pattern with arrow/Home/End keys; renders only the open tab | `AccountsAndNetWorth`, `CategoriesAndPayees`, `TransactionsAndFavorites` |
 
 ## Layout Components — `src/layouts/`
 
