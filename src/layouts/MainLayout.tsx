@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 
 import Sidebar from "./Sidebar";
 import TopBar from "./TopBar";
@@ -49,7 +49,7 @@ export default function MainLayout() {
         <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto p-4 pb-24 md:p-8 md:pb-8">
           <Suspense fallback={<LoadingState label={t("common.loading")} />}>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.div
+              <m.div
                 key={location.pathname}
                 initial={{ opacity: 0, y: reducedMotion ? 0 : 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -57,7 +57,7 @@ export default function MainLayout() {
                 transition={{ duration: 0.15, ease: "easeOut" }}
               >
                 <Outlet />
-              </motion.div>
+              </m.div>
             </AnimatePresence>
             <RouteAccessibility />
           </Suspense>

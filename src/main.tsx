@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
+import { LazyMotion } from "framer-motion";
 
 import App from "./App";
 import "./styles/index.css";
@@ -9,13 +10,17 @@ import { installStaleChunkReload } from "@/lib/staleChunkReload";
 
 // Account-side startup (audit sink, lock sync, Tools session links) runs from
 // accountBoot.ts and default data is seeded by MainRoute, so public pages stay light.
+const loadMotionFeatures = () => import("@/lib/motionFeatures").then((mod) => mod.default);
+
 initErrorMonitoring();
 installStaleChunkReload();
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <ThemeEffect />
-    <App />
+    <LazyMotion features={loadMotionFeatures}>
+      <App />
+    </LazyMotion>
   </React.StrictMode>,
 );
 

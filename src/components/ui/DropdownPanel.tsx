@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 
 interface Props {
   open: boolean;
@@ -15,7 +15,7 @@ export default function DropdownPanel({ open, className, children }: Props) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           className={className}
           initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.96, y: reducedMotion ? 0 : -4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -23,7 +23,7 @@ export default function DropdownPanel({ open, className, children }: Props) {
           transition={{ duration: 0.15, ease: "easeOut" }}
         >
           {children}
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

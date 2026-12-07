@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { CheckCircle2, XCircle, TriangleAlert, Info, X } from "lucide-react";
 
 import { useToastStore, type ToastType } from "@/store/toastStore";
@@ -22,7 +22,7 @@ export default function ToastContainer() {
           const { icon: Icon, className } = TOAST_STYLES[toast.type];
 
           return (
-            <motion.div
+            <m.div
               key={toast.id}
               role="status"
               initial={{ opacity: 0, x: 40 }}
@@ -56,7 +56,7 @@ export default function ToastContainer() {
               >
                 <X size={16} />
               </button>
-            </motion.div>
+            </m.div>
           );
         })}
       </AnimatePresence>

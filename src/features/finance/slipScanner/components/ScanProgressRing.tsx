@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 import type { ScanProgressSnapshot } from "@/features/finance/slipScanner/progress/scanProgress";
 import ScanControls from "@/features/finance/slipScanner/components/ScanControls";
@@ -34,7 +34,7 @@ export default function ScanProgressRing({ progress, running, onPause, onResume,
   const animate = running && !reducedMotion;
 
   return (
-    <motion.div
+    <m.div
       role="dialog"
       aria-modal="true"
       aria-label={t("slipScanner.galleryScan.ringTitle")}
@@ -47,14 +47,14 @@ export default function ScanProgressRing({ progress, running, onPause, onResume,
 
       <div className="relative h-60 w-60 shrink-0">
         {/* Soft pulsing glow behind the ring. */}
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="absolute inset-4 rounded-full bg-brand-500/20 blur-2xl"
           animate={animate ? { opacity: [0.35, 0.85, 0.35], scale: [0.95, 1.08, 0.95] } : { opacity: 0.5 }}
           transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
         />
         {/* Slow orbiting dashed ring. */}
-        <motion.svg
+        <m.svg
           aria-hidden="true"
           viewBox="0 0 200 200"
           className="absolute inset-0 h-full w-full"
@@ -62,7 +62,7 @@ export default function ScanProgressRing({ progress, running, onPause, onResume,
           transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
         >
           <circle cx="100" cy="100" r="98" fill="none" strokeWidth="1.5" strokeDasharray="2 9" strokeLinecap="round" className="stroke-brand-400/60" />
-        </motion.svg>
+        </m.svg>
 
         <svg
           viewBox="0 0 200 200"
@@ -119,6 +119,6 @@ export default function ScanProgressRing({ progress, running, onPause, onResume,
         </button>
         <ScanControls running={running} onPause={onPause} onResume={onResume} onCancel={onCancel} />
       </div>
-    </motion.div>
+    </m.div>
   );
 }
