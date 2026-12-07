@@ -61,7 +61,8 @@ describe("TopBar", () => {
 
     await user.click(screen.getByRole("button", { name: "Scan Gallery" }));
 
-    expect(await screen.findByText("Scan your gallery")).toBeInTheDocument();
+    // The scanner is a lazy chunk; a cold import can take longer than findBy's 1s default.
+    expect(await screen.findByText("Scan your gallery", undefined, { timeout: 5000 })).toBeInTheDocument();
   });
 
   it("shows a budget-over-limit notification in the bell dropdown", async () => {

@@ -15,7 +15,7 @@ test.describe("sidebar navigation", () => {
       ["Favorites", "Favorites"],
       ["Budget", "Budget"],
       ["Goals", "Saving Goals"],
-      ["Accounts", "Accounts"],
+      ["Accounts & Net Worth", "Accounts"],
       ["Categories", "Categories"],
       ["Recipients", "Recipient Profiles"],
     ];

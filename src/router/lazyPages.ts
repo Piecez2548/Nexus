@@ -6,8 +6,7 @@ export const FinanceDashboard = lazy(() => import("@/features/finance/pages/Fina
 export const AiAnalytics = lazy(() => import("@/features/finance/aiAnalytics/pages/AiAnalytics"));
 export const Transactions = lazy(() => import("@/features/finance/pages/Transactions"));
 export const Favorites = lazy(() => import("@/features/finance/pages/Favorites"));
-export const Accounts = lazy(() => import("@/features/finance/pages/Accounts"));
-export const NetWorth = lazy(() => import("@/features/finance/pages/NetWorth"));
+export const AccountsAndNetWorth = lazy(() => import("@/features/finance/pages/AccountsAndNetWorth"));
 export const Subscriptions = lazy(() => import("@/features/finance/pages/Subscriptions"));
 export const Categories = lazy(() => import("@/features/finance/pages/Categories"));
 export const Merchants = lazy(() => import("@/features/finance/pages/Merchants"));

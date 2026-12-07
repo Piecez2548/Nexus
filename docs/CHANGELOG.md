@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-07 — Accounts and Net Worth share one page
+
+- `/accounts` is now one page with two tabs, Accounts and Net Worth, built from the existing pages with the new shared `PageTabs` component (`src/components/ui/PageTabs.tsx`). The open tab is kept in `?tab=`, and the tabs follow the ARIA tab pattern (arrow keys, Home, End).
+- `/net-worth` redirects to `/accounts?tab=net-worth`, so old links still work. The Finance menu lists one "Accounts & Net Worth" item instead of two, in both apps.
+- No data or store changes. Accounts ships with the page; Net Worth and its chart load only when that tab is opened.
+- The TopBar gallery-scanner test now waits up to 5 s for the lazy scanner chunk; it failed on a cold import at the 1 s default.
+
 ## 2026-12-07 — Animations load after the first paint
 
 - `<LazyMotion>` in `main.tsx` now loads framer-motion's `domAnimation` features from `src/lib/motionFeatures.ts` after the page renders. The drawer, dropdown, toast, page transition and slip-scan animations use `m.*`, so they look the same once the features arrive. ScheduleTimeline keeps `Reorder` and its full import.

@@ -10,8 +10,7 @@ import {
   AiAnalytics,
   Transactions,
   Favorites,
-  Accounts,
-  NetWorth,
+  AccountsAndNetWorth,
   Subscriptions,
   Categories,
   Merchants,
@@ -79,11 +78,12 @@ export const appRoutes = [
       },
       {
         path: "accounts",
-        element: <Accounts />,
+        element: <AccountsAndNetWorth />,
       },
       {
+        // Net Worth is a tab of the Accounts page; keep old links working.
         path: "net-worth",
-        element: <NetWorth />,
+        element: <Navigate to="/accounts?tab=net-worth" replace />,
       },
       {
         path: "subscriptions",
