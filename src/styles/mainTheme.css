@@ -45,6 +45,11 @@
   background: var(--main-action-bg);
   color: var(--main-action-ink);
 }
+.nexus-main .main-avatar {
+  background: color-mix(in srgb, var(--main-action-bg) 18%, var(--nexus-surface));
+  color: var(--main-accent-text);
+}
+.nexus-main .main-xp-fill { background: var(--main-action-bg); }
 .nexus-main .main-wordmark { font-weight: 800; letter-spacing: -.04em; }
 .nexus-main .main-wordmark span { color: var(--main-action-bg); }
 .nexus-main :focus-visible { outline: 3px solid var(--main-focus); outline-offset: 3px; }

@@ -10,6 +10,7 @@ import { NavLink, useLocation } from "react-router-dom";
 
 import ThemeToggleSwitch from "@/components/ui/ThemeToggleSwitch";
 import { useTranslation } from "@/i18n/useTranslation";
+import SidebarProfileCard from "./SidebarProfileCard";
 import {
   dailyMenus,
   secondaryFinanceMenus,
@@ -139,17 +140,7 @@ export default function Sidebar() {
 
         <ThemeToggleSwitch />
 
-        <div className="rounded-xl bg-white dark:bg-zinc-900 p-4">
-
-          <p className="text-sm font-medium">
-            Nexus
-          </p>
-
-          <p className="mt-1 text-xs text-zinc-600 dark:text-zinc-500">
-            {t("nav.version")}
-          </p>
-
-        </div>
+        <SidebarProfileCard />
 
       </div>
 

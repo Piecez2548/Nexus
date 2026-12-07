@@ -14,14 +14,14 @@ function HeroArt() {
     <svg
       className="dashboard-hero-art"
       viewBox="0 0 480 180"
-      preserveAspectRatio="xMaxYMax meet"
+      preserveAspectRatio="xMaxYMax slice"
       aria-hidden="true"
       focusable="false"
     >
-      <circle className="hero-moon-glow" cx="352" cy="58" r="44" />
-      <circle className="hero-moon" cx="352" cy="58" r="22" />
+      <circle className="hero-moon-glow" cx="250" cy="74" r="44" />
+      <circle className="hero-moon" cx="250" cy="74" r="22" />
       <g className="hero-stars">
-        <circle cx="250" cy="30" r="1.6" />
+        <circle cx="330" cy="40" r="1.6" />
         <circle cx="300" cy="96" r="1.2" />
         <circle cx="420" cy="26" r="1.4" />
         <circle cx="455" cy="80" r="1.1" />
