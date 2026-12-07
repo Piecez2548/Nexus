@@ -221,12 +221,19 @@ async function pullTable(userId: string, table: SyncTableName): Promise<boolean>
   // this cursor must never skip a version that still needs uploading.
   let maxAppliedUpdatedAt: string | undefined;
   const appliedVersions = new Map<string, string>();
+  // The pull query uses `gte` on the cursor, so every pass gets back at least
+  // the newest row it already has. Only a write that actually changed local
+  // data counts, so an idle pass doesn't reload and re-render every store.
+  let changed = false;
 
   for (const remoteRow of data) {
     const existing = await dexieTable.where("syncId").equals(remoteRow.id).first();
 
     if (remoteRow.deleted_at || pendingTombstoneSyncIds.has(remoteRow.id)) {
-      if (existing) await dexieTable.delete(existing.id);
+      if (existing) {
+        await dexieTable.delete(existing.id);
+        changed = true;
+      }
       continue;
     }
 
@@ -261,10 +268,16 @@ async function pullTable(userId: string, table: SyncTableName): Promise<boolean>
         continue;
       }
 
-      await dexieTable.put({ ...remoteRow.data, id: existing.id });
+      // Same version as the local copy: nothing to write. It is still
+      // recorded as applied below, exactly as before, for the push cursor.
+      if (!(localUpdatedAt && remoteUpdatedAt && remoteUpdatedAt === localUpdatedAt)) {
+        await dexieTable.put({ ...remoteRow.data, id: existing.id });
+        changed = true;
+      }
     } else {
       const { id: _localId, ...rest } = remoteRow.data;
       await dexieTable.add(rest);
+      changed = true;
     }
 
     const rowUpdatedAt = remoteRow.data?.updatedAt;
@@ -308,7 +321,7 @@ async function pullTable(userId: string, table: SyncTableName): Promise<boolean>
     });
   }
 
-  return true;
+  return changed;
 }
 
 // Belt-and-suspenders against concurrent sync passes (e.g. a manual "Sync
@@ -326,6 +339,11 @@ async function dedupeSyncedTables(): Promise<Set<SyncTableName>> {
 
   for (const table of SYNCED_TABLES) {
     const dexieTable = localTable(table);
+    // Index-only check first: reading just the syncId keys is far cheaper
+    // than loading every row, and duplicates are rare.
+    const syncIds: string[] = await dexieTable.orderBy("syncId").keys();
+    if (new Set(syncIds).size === syncIds.length) continue;
+
     const rows: { id?: number; syncId?: string }[] = await dexieTable.toArray();
 
     const bySyncId = new Map<string, { id?: number }[]>();

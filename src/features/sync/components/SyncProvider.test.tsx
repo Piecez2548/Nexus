@@ -63,11 +63,11 @@ describe("SyncProvider", () => {
     vi.useRealTimers();
   });
 
-  it("syncs a signed-in device every five seconds and immediately when it comes back online", () => {
+  it("syncs a signed-in device every thirty seconds and immediately when it comes back online", () => {
     const { unmount } = render(<SyncProvider />);
 
     expect(initialize).toHaveBeenCalledTimes(1);
-    act(() => vi.advanceTimersByTime(5_000));
+    act(() => vi.advanceTimersByTime(30_000));
     expect(sync).toHaveBeenCalledTimes(1);
 
     act(() => window.dispatchEvent(new Event("online")));
@@ -77,16 +77,30 @@ describe("SyncProvider", () => {
     expect(sync).toHaveBeenCalledTimes(3);
 
     unmount();
-    act(() => vi.advanceTimersByTime(5_000));
+    act(() => vi.advanceTimersByTime(30_000));
     expect(sync).toHaveBeenCalledTimes(3);
     expect(realtime.removeChannel).toHaveBeenCalledTimes(1);
+  });
+
+  it("skips the timer while the tab is hidden and syncs as soon as it is visible again", () => {
+    const visibility = vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    render(<SyncProvider />);
+
+    act(() => vi.advanceTimersByTime(30_000));
+    expect(sync).not.toHaveBeenCalled();
+
+    visibility.mockReturnValue("visible");
+    act(() => document.dispatchEvent(new Event("visibilitychange")));
+    expect(sync).toHaveBeenCalledTimes(1);
+
+    visibility.mockRestore();
   });
 
   it("does not sync while the device is signed out", () => {
     getState.mockReturnValue({ user: null, syncing: false, initialize, sync });
     render(<SyncProvider />);
 
-    act(() => vi.advanceTimersByTime(5_000));
+    act(() => vi.advanceTimersByTime(30_000));
     act(() => window.dispatchEvent(new Event("online")));
 
     expect(sync).not.toHaveBeenCalled();
