@@ -69,6 +69,11 @@
 .nexus-main .text-orange-500 { color: #9a3412; }
 .nexus-main .text-brand-500 { color: var(--main-accent-text); }
 :root:not(.dark) .nexus-main .text-zinc-400 { color: var(--nexus-muted); }
+/* Dark-tuned 300/400 status text without a light variant: darken it in light mode. */
+:root:not(.dark) .nexus-main :is(.text-red-300, .text-red-400) { color: #b91c1c; }
+:root:not(.dark) .nexus-main :is(.text-green-400, .text-emerald-400) { color: #166534; }
+:root:not(.dark) .nexus-main .text-amber-400 { color: #92400e; }
+:root:not(.dark) .nexus-main :is(.text-brand-300, .text-brand-400) { color: var(--main-accent-text); }
 :root.dark .nexus-main .text-green-500 { color: #86efac; }
 :root.dark .nexus-main .text-red-500 { color: #fca5a5; }
 :root.dark .nexus-main .text-orange-500 { color: #fdba74; }
