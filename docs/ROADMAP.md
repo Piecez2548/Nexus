@@ -1,6 +1,10 @@
 # Roadmap
 
-**Last Updated:** 2026-11-14
+**Last Updated:** 2026-12-07
+
+### Phase 2 visual redesign (2026-12-07)
+- [x] Navy/violet palette, dashboard layout, shell (profile/XP card, Ctrl/⌘K search) and the remaining pages: PRs #34 to #37, stacked, in review.
+- [ ] **Planned:** merge the stack after the user's review; check the Android build and the phone on the new theme.
 
 ### Product entry and ScreenTutor integrity (2026-10-02)
 - [x] Make Nexus All the shared web/native root and move ScreenTutor to `/screentutor`; update SPA shell and PWA identity.
