@@ -6,7 +6,10 @@ import { SYNC_TABLE_NAMES, type SyncTableName } from "@/features/sync/types";
 import { captureError } from "@/lib/sentry";
 import { localTelemetry } from "@/platform/localTelemetry";
 
-const PERIODIC_SYNC_INTERVAL_MS = 5_000;
+// Realtime carries same-account changes as they happen; the timer is only a
+// fallback, so it runs less often and skips hidden tabs. Coming back to the
+// tab syncs straight away.
+const PERIODIC_SYNC_INTERVAL_MS = 30_000;
 
 // Side-effect-only: initializes the auth session on load, then keeps data
 // in sync while the user is signed in — from same-account realtime changes,
@@ -93,6 +96,7 @@ export function SyncProvider() {
     });
 
     const interval = setInterval(() => {
+      if (document.visibilityState === "hidden") return;
       triggerSync();
     }, PERIODIC_SYNC_INTERVAL_MS);
 
@@ -100,11 +104,17 @@ export function SyncProvider() {
       triggerSync();
     }
 
+    function handleVisibilityChange() {
+      if (document.visibilityState === "visible") triggerSync();
+    }
+
     window.addEventListener("online", handleOnline);
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       clearInterval(interval);
       window.removeEventListener("online", handleOnline);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       unsubscribeAuth();
       if (realtimeChannel && supabase) {
         void supabase.removeChannel(realtimeChannel);
