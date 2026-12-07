@@ -12,7 +12,6 @@ test.describe("sidebar navigation", () => {
       ["Finance Dashboard", "Finance Dashboard"],
       ["AI Analytics", "AI Analytics"],
       ["Transactions", "Transactions"],
-      ["Favorites", "Favorites"],
       ["Budget", "Budget"],
       ["Goals", "Saving Goals"],
       ["Accounts & Net Worth", "Accounts"],

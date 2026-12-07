@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const featurePaths = [
-  "/finance", "/ai-analytics", "/transactions", "/favorites", "/budget",
+  "/finance", "/ai-analytics", "/transactions", "/budget",
   "/goals", "/accounts", "/subscriptions", "/categories",
   "/reports", "/executive", "/todo", "/habits",
   "/schedule", "/vault", "/workouts",

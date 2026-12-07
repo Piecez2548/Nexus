@@ -15,7 +15,8 @@ describe("MobileMoreMenu", () => {
     render(<MobileMoreMenu open onClose={() => {}} />, { wrapper: MemoryRouter });
 
     expect(screen.getByText("Finance Dashboard")).toBeInTheDocument();
-    expect(screen.getByText("Favorites")).toBeInTheDocument();
+    expect(screen.getByText("Accounts & Net Worth")).toBeInTheDocument();
+    expect(screen.queryByText("Favorites")).not.toBeInTheDocument();
     expect(screen.getByText("Goals")).toBeInTheDocument();
     expect(screen.getByText("Todo")).toBeInTheDocument();
     expect(screen.getByText("Settings")).toBeInTheDocument();
