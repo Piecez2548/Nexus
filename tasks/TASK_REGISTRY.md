@@ -14,6 +14,12 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 
 **Last Updated:** 2026-12-07
 
+## Load only the active language — 2026-12-08
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| Split translations per language and load on demand | In review | `src/i18n/catalog.ts`; startup saves ~21 KB gzip (th) / ~25 KB (en) |
+
 ## Phase 2 visual redesign — 2026-12-07
 
 | Task | Status | Scope / evidence |
@@ -36,7 +42,7 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 | K PLUS payee, reference and amount fixes | Done | Parser version 4; checked against the OCR text of 5 real slips |
 | Scan only the chosen banks' albums | In review | PR #18; on-device check pending |
 | Consolidate code shared with the Nexus Main repo | Done | Nexus builds both apps; Nexus-Main archived 2026-11-15 |
-| Own-account transfer detection | Planned | |
+| Own-account transfer detection | Done | `ownTransfer.ts` (+tests), 2026-11-14 |
 | Investigate WebView crash after biometric unlock | Planned | Needs the phone |
 
 ## Release readiness coordination — 2026-09-12
