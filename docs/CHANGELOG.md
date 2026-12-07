@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-07 — Categories, Merchants and Recipients share one page
+
+- `/categories` is now one page with three tabs, Categories, Merchants and Recipients, built from the existing pages with `PageTabs`.
+- `/merchants` and `/recipients` redirect to `/categories?tab=merchants` and `/categories?tab=recipients`, so old links and search results still work. The Finance menu lists one "Categories & Payees" item instead of three (12 to 10 items), in both apps.
+- No data or store changes. Categories ships with the page; Merchants and Recipients load only when their tab is opened.
+
 ## 2026-12-07 — Accounts and Net Worth share one page
 
 - `/accounts` is now one page with two tabs, Accounts and Net Worth, built from the existing pages with the new shared `PageTabs` component (`src/components/ui/PageTabs.tsx`). The open tab is kept in `?tab=`, and the tabs follow the ARIA tab pattern (arrow keys, Home, End).

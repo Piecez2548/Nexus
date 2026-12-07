@@ -12,11 +12,9 @@ import {
   Favorites,
   AccountsAndNetWorth,
   Subscriptions,
-  Categories,
-  Merchants,
+  CategoriesAndPayees,
   Budget,
   Goals,
-  RecipientProfiles,
   Reports,
   ExecutiveDashboard,
   Todo,
@@ -91,15 +89,16 @@ export const appRoutes = [
       },
       {
         path: "categories",
-        element: <Categories />,
+        element: <CategoriesAndPayees />,
       },
       {
+        // Merchants and Recipients are tabs of the Categories page; keep old links working.
         path: "merchants",
-        element: <Merchants />,
+        element: <Navigate to="/categories?tab=merchants" replace />,
       },
       {
         path: "recipients",
-        element: <RecipientProfiles />,
+        element: <Navigate to="/categories?tab=recipients" replace />,
       },
       {
         path: "reports",

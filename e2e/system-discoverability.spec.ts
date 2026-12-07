@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const featurePaths = [
   "/finance", "/ai-analytics", "/transactions", "/favorites", "/budget",
   "/goals", "/accounts", "/subscriptions", "/categories",
-  "/merchants", "/recipients", "/reports", "/executive", "/todo", "/habits",
+  "/reports", "/executive", "/todo", "/habits",
   "/schedule", "/vault", "/workouts",
 ] as const;
 

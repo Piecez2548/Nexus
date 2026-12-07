@@ -16,8 +16,7 @@ test.describe("sidebar navigation", () => {
       ["Budget", "Budget"],
       ["Goals", "Saving Goals"],
       ["Accounts & Net Worth", "Accounts"],
-      ["Categories", "Categories"],
-      ["Recipients", "Recipient Profiles"],
+      ["Categories & Payees", "Categories"],
     ];
 
     for (const [label, heading] of financeLinks) {
