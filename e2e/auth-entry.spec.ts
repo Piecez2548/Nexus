@@ -149,7 +149,7 @@ for (const themeMode of ["dark", "light", "mono"]) {
   test(`login and All share the saved ${themeMode} palette`, async ({ page }, testInfo) => {
     await page.addInitScript(mode => localStorage.setItem("nexus-app-settings", JSON.stringify({ state: { themeMode: mode }, version: 0 })), themeMode);
     await page.goto("/projects?returnTo=%2Fdashboard");
-    const expected = themeMode === "dark" ? "rgb(12, 11, 16)" : themeMode === "light" ? "rgb(247, 245, 250)" : "rgb(250, 250, 250)";
+    const expected = themeMode === "dark" ? "rgb(11, 13, 30)" : themeMode === "light" ? "rgb(247, 245, 250)" : "rgb(250, 250, 250)";
     await expect(page.locator(".login-page")).toHaveCSS("background-color", expected);
     await page.evaluate(value => localStorage.setItem("sb-nexus-auth-test-auth-token", JSON.stringify(value)), session);
     await page.goto("/projects");

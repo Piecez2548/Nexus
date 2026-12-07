@@ -22,7 +22,7 @@ export default function FinanceDashboard() {
   const { loadCategories } = useCategoryStore();
   const { t } = useTranslation();
 
-  const { balance, income, expense, saving, changes, monthly } = useDashboard();
+  const { balance, income, expense, saving, changes, monthly, trends } = useDashboard();
 
   useEffect(() => {
     loadTransactions();
@@ -51,6 +51,7 @@ export default function FinanceDashboard() {
             expense={expense}
             saving={saving}
             changes={changes}
+            trends={trends}
           />
 
           <CashFlowSection />
