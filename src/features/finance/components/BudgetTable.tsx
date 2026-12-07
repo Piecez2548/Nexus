@@ -51,7 +51,7 @@ export default function BudgetTable({ progressList, onEdit }: Props) {
     <div>
 
       {deleteError && (
-        <div className="mb-4 rounded-xl border border-red-900/50 bg-red-950/30 px-4 py-3 text-sm text-red-400">
+        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 dark:border-red-900/50 dark:bg-red-950/30 px-4 py-3 text-sm text-red-700 dark:text-red-400">
           {deleteError}
         </div>
       )}
