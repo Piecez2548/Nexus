@@ -976,6 +976,14 @@ describe("syncEngine", () => {
     expect(loadHabits).toHaveBeenCalled();
     expect(loadTransactions).not.toHaveBeenCalled();
 
+    // The inclusive (>=) cursor returns the same newest row on the next
+    // pass. It is already applied locally, so nothing reloads.
+    loadHabits.mockClear();
+    await runFullSync(USER_ID);
+
+    expect(loadHabits).not.toHaveBeenCalled();
+    expect(await db.habits.count()).toBe(1);
+
     loadTransactions.mockRestore();
     loadHabits.mockRestore();
   });
