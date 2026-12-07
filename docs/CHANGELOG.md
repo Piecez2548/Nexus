@@ -6,6 +6,17 @@
 - The Finance app's Dashboard shows the budget panel at full width instead of the budget/todo/habit/schedule grid. Its AI daily summary skips todos, habits and schedule (`AiDailySummaryPanel includeLife={false}`).
 - The Nexus hub is unchanged and keeps every life menu and panel.
 
+## 2026-12-07 — Sync no longer reloads every screen on idle passes
+
+- A pull returns the newest row it already has (the cursor is inclusive), so every pass used to rewrite that row and reload every non-empty store, re-rendering the open page every 5 seconds even when nothing changed. Rows whose version matches the local copy are now skipped and don't count as changes.
+- The syncId dedupe reads only index keys and loads rows only when a duplicate exists.
+- Realtime stays the primary trigger. The fallback timer runs every 30s instead of 5s and skips hidden tabs; returning to the tab syncs at once.
+- Found in the redesign baseline: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
+
+## 2026-12-07 — Dashboard charts load after the page
+
+- The income/expense and category charts on the Dashboard and Finance Dashboard now load lazily, with fixed-height placeholders so the cards don't jump. The finance web build's `/dashboard` first load drops from 1,648 KB to 1,265 KB of JS (gzip 487 KB to 378 KB).
+
 ## 2026-11-22 — Dependency security updates
 
 - `npm audit` went from 12 advisories (3 high) to 0: vitest and @vitest/coverage-v8 to 4.1.12, plus `overrides` for undici, fast-uri, serialize-javascript, glob, minimatch and brace-expansion in the build-tool chains. `@testing-library/dom` is now an explicit dev dependency because installs need `--legacy-peer-deps` (npm's peer-set bug).
