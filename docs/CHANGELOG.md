@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-07 — Animations load after the first paint
+
+- `<LazyMotion>` in `main.tsx` now loads framer-motion's `domAnimation` features from `src/lib/motionFeatures.ts` after the page renders. The drawer, dropdown, toast, page transition and slip-scan animations use `m.*`, so they look the same once the features arrive. ScheduleTimeline keeps `Reorder` and its full import.
+- The forced `vendor-motion` chunk was removed so the features can be split out. The finance build's `/dashboard` first load drops from 1,266 KB to 1,183 KB of JS (gzip 379 KB to 354 KB).
+
 ## 2026-12-07 — Nexus Finance menus focus on money
 
 - In the Nexus Finance app only, the sidebar, mobile More menu and command palette no longer list Executive, Todo, Habits, Schedule, Vault and Workouts. The routes still work if opened directly.

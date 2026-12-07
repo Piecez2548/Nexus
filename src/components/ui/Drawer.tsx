@@ -1,5 +1,5 @@
 import { useRef, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, m, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 
 import { useTranslation } from "@/i18n/useTranslation";
@@ -32,7 +32,7 @@ export default function Drawer({
     <AnimatePresence>
       {open && (
         <>
-          <motion.div
+          <m.div
             className="fixed inset-0 z-40 bg-black/40"
             onClick={onClose}
             initial={{ opacity: 0 }}
@@ -40,7 +40,7 @@ export default function Drawer({
             exit={{ opacity: 0 }}
           />
 
-          <motion.div
+          <m.div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
@@ -64,7 +64,7 @@ export default function Drawer({
             </button>
 
             {children}
-          </motion.div>
+          </m.div>
         </>
       )}
     </AnimatePresence>

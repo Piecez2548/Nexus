@@ -87,10 +87,9 @@ export default defineConfig({
               name: "vendor-router",
               test: /node_modules[\\/]react-router(?:-dom)?[\\/]/,
             },
-            {
-              name: "vendor-motion",
-              test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
-            },
+            // framer-motion has no group: its animation features are loaded
+            // lazily through <LazyMotion> (src/lib/motionFeatures.ts), and a
+            // single group would pull them back into the first load.
             {
               name: "vendor-cloud",
               test: /node_modules[\\/](@supabase|iceberg-js)[\\/]/,

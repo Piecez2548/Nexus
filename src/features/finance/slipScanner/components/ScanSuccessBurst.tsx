@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 
 import { useTranslation } from "@/i18n/useTranslation";
 
@@ -25,7 +25,7 @@ export default function ScanSuccessBurst({ count, onDone }: Props) {
   }, [onDone]);
 
   return (
-    <motion.div
+    <m.div
       role="status"
       initial={reducedMotion ? false : { opacity: 0, scale: 0.85 }}
       animate={{ opacity: 1, scale: 1 }}
@@ -36,7 +36,7 @@ export default function ScanSuccessBurst({ count, onDone }: Props) {
       <div className="relative flex h-28 w-28 items-center justify-center rounded-full bg-white/90 shadow-xl backdrop-blur dark:bg-zinc-900/90">
         {!reducedMotion &&
           SPARKS.map((angle) => (
-            <motion.span
+            <m.span
               key={angle}
               aria-hidden="true"
               className="absolute h-2 w-2 rounded-full bg-emerald-400"
@@ -46,7 +46,7 @@ export default function ScanSuccessBurst({ count, onDone }: Props) {
             />
           ))}
         <svg viewBox="0 0 52 52" className="h-16 w-16" aria-hidden="true">
-          <motion.circle
+          <m.circle
             cx="26"
             cy="26"
             r="23"
@@ -57,7 +57,7 @@ export default function ScanSuccessBurst({ count, onDone }: Props) {
             animate={{ pathLength: 1 }}
             transition={{ duration: 0.5, ease: "easeOut" }}
           />
-          <motion.path
+          <m.path
             d="M15 27 l8 8 l14 -16"
             fill="none"
             strokeWidth="4"
@@ -73,6 +73,6 @@ export default function ScanSuccessBurst({ count, onDone }: Props) {
       <p className="rounded-full bg-white/90 px-4 py-1.5 text-sm font-semibold shadow dark:bg-zinc-900/90">
         {t("slipScanner.galleryScan.burstSaved", { count })}
       </p>
-    </motion.div>
+    </m.div>
   );
 }
