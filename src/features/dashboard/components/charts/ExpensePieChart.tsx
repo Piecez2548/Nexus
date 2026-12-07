@@ -44,17 +44,18 @@ export default function ExpensePieChart({ granularity }: Props) {
     const total = sorted.reduce((sum, item) => sum + item.value, 0);
 
     return (
-        <div>
-            <div className="relative">
-                <ResponsiveContainer width="100%" height={200}>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center lg:flex-col lg:items-stretch 2xl:flex-row 2xl:items-center">
+            <div className="relative mx-auto w-full max-w-[200px] shrink-0">
+                <ResponsiveContainer width="100%" height={180}>
                     <PieChart>
 
                         <Pie
                             data={sorted}
                             dataKey="value"
-                            innerRadius={60}
-                            outerRadius={90}
+                            innerRadius={58}
+                            outerRadius={84}
                             paddingAngle={2}
+                            stroke="none"
                         >
 
                             {sorted.map((_, index) => (
@@ -74,32 +75,32 @@ export default function ExpensePieChart({ granularity }: Props) {
                 </ResponsiveContainer>
 
                 <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-                    <span className="text-lg font-bold">฿{total.toLocaleString()}</span>
                     <span className="text-xs text-zinc-500 dark:text-zinc-400">{t("common.total")}</span>
+                    <span className="text-base font-bold tabular-nums">฿{total.toLocaleString()}</span>
                 </div>
             </div>
 
-            <div className="mt-4 grid max-h-48 grid-cols-3 gap-x-4 gap-y-2 overflow-y-auto">
+            <ul className="min-w-0 flex-1 space-y-2.5 overflow-y-auto text-sm sm:max-h-48">
                 {sorted.map((item, index) => {
                     const percentage = total > 0 ? (item.value / total) * 100 : 0;
 
                     return (
-                        <div key={item.name} className="text-sm">
-                            <div className="flex items-center gap-1.5">
-                                <span
-                                    className="h-2 w-2 shrink-0 rounded-full"
-                                    style={{ backgroundColor: COLORS[index % COLORS.length] }}
-                                />
-                                <span className="truncate">{item.name}</span>
-                            </div>
-
-                            <span className="pl-3.5 text-xs text-zinc-500 dark:text-zinc-400">
-                                ฿{item.value.toLocaleString()} ({percentage.toFixed(1)}%)
+                        <li key={item.name} className="flex items-center gap-2">
+                            <span
+                                className="h-2.5 w-2.5 shrink-0 rounded-full"
+                                style={{ backgroundColor: COLORS[index % COLORS.length] }}
+                            />
+                            <span className="min-w-0 flex-1 truncate">{item.name}</span>
+                            <span className="w-12 shrink-0 text-right text-xs tabular-nums text-zinc-500 dark:text-zinc-400">
+                                {percentage.toFixed(1)}%
                             </span>
-                        </div>
+                            <span className="shrink-0 text-right font-medium tabular-nums">
+                                ฿{item.value.toLocaleString()}
+                            </span>
+                        </li>
                     );
                 })}
-            </div>
+            </ul>
         </div>
     );
 }
