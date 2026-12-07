@@ -7,6 +7,10 @@
 - Realtime stays the primary trigger. The fallback timer runs every 30s instead of 5s and skips hidden tabs; returning to the tab syncs at once.
 - Found in the redesign baseline: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
 
+## 2026-12-07 — Dashboard charts load after the page
+
+- The income/expense and category charts on the Dashboard and Finance Dashboard now load lazily, with fixed-height placeholders so the cards don't jump. The finance web build's `/dashboard` first load drops from 1,648 KB to 1,265 KB of JS (gzip 487 KB to 378 KB).
+
 ## 2026-11-22 — Dependency security updates
 
 - `npm audit` went from 12 advisories (3 high) to 0: vitest and @vitest/coverage-v8 to 4.1.12, plus `overrides` for undici, fast-uri, serialize-javascript, glob, minimatch and brace-expansion in the build-tool chains. `@testing-library/dom` is now an explicit dev dependency because installs need `--legacy-peer-deps` (npm's peer-set bug).
