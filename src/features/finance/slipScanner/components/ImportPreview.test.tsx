@@ -32,9 +32,9 @@ describe("ImportPreview", () => {
     expect(screen.getByText("Bookstore")).toBeInTheDocument();
     expect(screen.getByText("Duplicate")).toBeInTheDocument();
     // Candidate 1: confidence 90 -> "high" tier.
-    expect(screen.getByText((_, node) => node?.textContent === "High · 90%")).toBeInTheDocument();
+    expect(screen.getByText((_, node) => node?.tagName === "SPAN" && node.textContent === "High · 90%")).toBeInTheDocument();
     // Candidate 2: confidence 60 -> "medium" tier.
-    expect(screen.getByText((_, node) => node?.textContent === "Medium · 60%")).toBeInTheDocument();
+    expect(screen.getByText((_, node) => node?.tagName === "SPAN" && node.textContent === "Medium · 60%")).toBeInTheDocument();
   });
 
   it("imports only the default (non-duplicate) selection", async () => {
