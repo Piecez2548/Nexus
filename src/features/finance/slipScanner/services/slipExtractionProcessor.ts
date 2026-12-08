@@ -3,6 +3,7 @@ import type { GalleryAssetRef } from "@/features/finance/slipScanner/models/scan
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 import type { ScanProcessor } from "@/features/finance/slipScanner/services/scanProcessor";
 import { recordScannerDiagnostic } from "@/features/finance/slipScanner/services/scannerDiagnostics";
+import { toLocalDateString } from "@/utils/localDate";
 
 export type SlipExtractor = (input: ExtractSlipInput) => Promise<SlipCandidate | null>;
 
@@ -17,6 +18,17 @@ export function hasSlipFields(candidate: SlipCandidate): boolean {
     candidate.date !== undefined ||
     candidate.reference !== undefined
   );
+}
+
+// When OCR could not read the slip's date, use the day the photo was saved.
+// Bank apps save the slip image right after the transfer, so this is far
+// closer than the import day that candidateToTransaction would otherwise use.
+// The person still reviews the date before importing.
+export function withPhotoDate(candidate: SlipCandidate, capturedAt: string | undefined): SlipCandidate {
+  if (candidate.date !== undefined || !capturedAt) return candidate;
+  const saved = new Date(capturedAt);
+  if (Number.isNaN(saved.getTime())) return candidate;
+  return { ...candidate, date: toLocalDateString(saved) };
 }
 
 export function skipUnreadable(extractor: SlipExtractor): SlipExtractor {
@@ -54,7 +66,7 @@ export function createSlipExtractionProcessor(
       // still count as scanned by the queue, but never enter the candidate
       // repository or the review preview.
       if (candidate === null) return;
-      await onCandidate(asset, candidate, runId, isCancelled);
+      await onCandidate(asset, withPhotoDate(candidate, asset.capturedAt), runId, isCancelled);
       recordScannerDiagnostic("CANDIDATE_CREATED");
     },
   };

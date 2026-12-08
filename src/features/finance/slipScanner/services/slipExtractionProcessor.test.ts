@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 import type { GalleryAssetRef } from "@/features/finance/slipScanner/models/scanTypes";
 
-import { createSlipExtractionProcessor, hasSlipFields, skipUnreadable } from "./slipExtractionProcessor";
+import { createSlipExtractionProcessor, hasSlipFields, skipUnreadable, withPhotoDate } from "./slipExtractionProcessor";
 
 const asset: GalleryAssetRef = { assetId: "a1" };
 
@@ -120,5 +120,28 @@ describe("skipUnreadable", () => {
 
   it("passes a filtered (null) image through", async () => {
     await expect(skipUnreadable(async () => null)(input)).resolves.toBeNull();
+  });
+});
+
+describe("withPhotoDate", () => {
+  it("uses the photo's local save date when OCR found no date", () => {
+    const saved = new Date(2026, 10, 11, 7, 28);
+    expect(withPhotoDate(fakeCandidate({ time: "07:27" }), saved.toISOString()).date).toBe("2026-11-11");
+  });
+
+  it("keeps a date OCR did read", () => {
+    expect(withPhotoDate(fakeCandidate({ date: "2026-11-12" }), new Date(2026, 11, 1).toISOString()).date).toBe("2026-11-12");
+  });
+
+  it("leaves the date empty without a usable save time", () => {
+    expect(withPhotoDate(fakeCandidate(), undefined).date).toBeUndefined();
+    expect(withPhotoDate(fakeCandidate(), "not a date").date).toBeUndefined();
+  });
+
+  it("dates the candidate it hands to the callback", async () => {
+    const seen: SlipCandidate[] = [];
+    const processor = createSlipExtractionProcessor((_a, c) => void seen.push(c), async () => fakeCandidate({ amount: 1300 }));
+    await processor.process({ assetId: "a1", capturedAt: new Date(2026, 10, 11, 7, 28).toISOString() }, new Uint8Array([1]), "hash", 1, () => false);
+    expect(seen[0]?.date).toBe("2026-11-11");
   });
 });
