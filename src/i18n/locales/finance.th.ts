@@ -429,6 +429,8 @@ export const financeTh = {
   },
   slipScanner: {
     defaultTitle: "รายการจากสลิป",
+    transferOutTitle: "โอนเงิน",
+    transferInTitle: "รับเงินโอน",
     bankSelect: {
       title: "สแกนคลังภาพ",
       subtitle: "สแกนรูปทั้งหมดได้ในครั้งเดียว หรือใช้ตัวกรองเพิ่มเติม",

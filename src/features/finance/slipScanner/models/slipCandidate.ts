@@ -27,6 +27,9 @@ export interface SlipCandidate {
   date?: string;
   time?: string;
   merchant?: string;
+  // The payer's name as OCR read it from a transfer slip (QR slips carry
+  // none). slipDirection.ts uses it to tell money received from money sent.
+  payer?: string;
   reference?: string;
   payload?: string | null;
   source: SlipCandidateSource;
@@ -131,6 +134,7 @@ export function buildSlipCandidate(input: SlipCandidateInput): SlipCandidate {
     date,
     time,
     merchant,
+    ...(!qrUsable && ocr?.payer ? { payer: ocr.payer } : {}),
     reference,
     payload: emvco?.raw ?? null,
     ...(!qrUsable && isOwnAccountTransfer(ocr?.payer, merchant) ? { type: "transfer" as const } : {}),

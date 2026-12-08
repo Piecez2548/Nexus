@@ -18,6 +18,10 @@ import BankSelectionPopup from "@/features/finance/slipScanner/components/BankSe
 import { useCategoryLearningStore } from "@/features/finance/slipScanner/store/categoryLearningStore";
 import { useBankSelectionStore } from "@/features/finance/slipScanner/store/bankSelectionStore";
 import { useCategoryStore } from "@/features/finance/store/categoryStore";
+import { useAccountStore } from "@/features/finance/store/accountStore";
+import { catchAllCategories } from "@/features/finance/slipScanner/import/candidateToTransaction";
+import { applySlipDirection, countSlipNames, ownerNameKey } from "@/features/finance/slipScanner/import/slipDirection";
+import { useSlipOwnerStore } from "@/features/finance/slipScanner/store/slipOwnerStore";
 import { useToast } from "@/hooks/useToast";
 import { toErrorMessage } from "@/utils/asyncState";
 import { useTranslation } from "@/i18n/useTranslation";
@@ -322,6 +326,9 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
         fallbackTitle: t("slipScanner.defaultTitle"),
         learnedCategories: useCategoryLearningStore.getState().asMap(),
         validCategoryNames,
+        fallbackCategories: catchAllCategories(liveCategories),
+        transferTitles: { expense: t("slipScanner.transferOutTitle"), income: t("slipScanner.transferInTitle") },
+        accountNames: useAccountStore.getState().accounts.map((account) => account.name),
       });
       const count = result.importedIds.length;
       const failed = result.failed.length;
@@ -355,7 +362,13 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
   // does not import them again; if the import itself throws, they stay and
   // are retried then.
   async function importScanResults(candidates: SlipCandidate[]): Promise<void> {
-    const withAmount = candidates.filter((candidate) => (candidate.amount ?? 0) > 0);
+    // Names seen across this and earlier scans tell whose slips these are, so
+    // a slip paying that person is recorded as money received.
+    const ownerStore = useSlipOwnerStore.getState();
+    const nameCounts = countSlipNames(candidates, ownerStore.nameCounts);
+    ownerStore.setCounts(nameCounts);
+    const directed = applySlipDirection(candidates, ownerNameKey(nameCounts));
+    const withAmount = directed.filter((candidate) => (candidate.amount ?? 0) > 0);
     const skipped = candidates.length - withAmount.length;
     if (withAmount.length > 0) {
       const result = await handleImport(withAmount);

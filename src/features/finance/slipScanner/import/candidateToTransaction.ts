@@ -1,6 +1,7 @@
 import { categorize, type CategoryGuess, type SlipCategory } from "@/features/finance/slipScanner/ai/transactionCategorizer";
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 import type { Transaction } from "@/features/finance/types";
+import { isReadableName } from "@/features/finance/utils/ownTransfer";
 import { toLocalDateString } from "@/utils/localDate";
 
 export interface CandidateImportOptions {
@@ -19,6 +20,56 @@ export interface CandidateImportOptions {
   // default seed's "Health"/"Utilities") falls back to "Others" if that
   // exists, else is left unset — never persisted as an orphan category string.
   validCategoryNames?: Set<string>;
+  // The user's own catch-all category for each direction (e.g. "Others",
+  // "อื่นๆ", "Other income"), used when nothing better can be guessed so an
+  // imported row is never left without a category.
+  fallbackCategories?: { expense?: string; income?: string };
+  // Titles for a slip whose payee name OCR could not read properly ("EE HE"),
+  // shown with the bank name: "Transfer (KBank)".
+  transferTitles?: { expense: string; income: string };
+  // The user's account names. A slip goes to the account named after its bank
+  // (e.g. "KBank Savings") when there is one, else to defaultAccount.
+  accountNames?: readonly string[];
+}
+
+// Names people give a catch-all category, in English and Thai.
+const CATCH_ALL_NAME = /^(?:others?|other income|other expenses?|misc(?:ellaneous)?|อื่น\s*ๆ|อื่นๆ|รายได้อื่น\s*ๆ?|รายรับอื่น\s*ๆ?|รายจ่ายอื่น\s*ๆ?)$/iu;
+
+// The user's catch-all category for each direction, from their own list.
+export function catchAllCategories(
+  categories: readonly { name: string; type: "income" | "expense" }[],
+): { expense?: string; income?: string } {
+  const pick = (type: "income" | "expense") =>
+    categories.find((category) => category.type === type && CATCH_ALL_NAME.test(category.name.trim()))?.name;
+  return { expense: pick("expense"), income: pick("income") };
+}
+
+function bankAccount(accountNames: readonly string[] | undefined, candidate: SlipCandidate): string | undefined {
+  const wanted = [candidate.bankId, candidate.bankName]
+    .filter((value): value is string => typeof value === "string" && value.trim() !== "")
+    .map((value) => value.trim().toLowerCase());
+  if (!accountNames || wanted.length === 0) return undefined;
+  return accountNames.find((name) =>
+    name
+      .toLowerCase()
+      .split(/[^\p{L}\p{M}\p{N}]+/u)
+      .some((word) => wanted.includes(word)),
+  );
+}
+
+function slipTitle(
+  candidate: SlipCandidate,
+  type: Transaction["type"],
+  fallbackTitle: string,
+  transferTitles: CandidateImportOptions["transferTitles"],
+): string {
+  const merchant = candidate.merchant?.trim();
+  const bankName = candidate.bankName?.trim();
+  if (merchant && transferTitles && type !== "transfer" && !isReadableName(merchant)) {
+    const label = type === "income" ? transferTitles.income : transferTitles.expense;
+    return bankName ? `${label} (${bankName})` : label;
+  }
+  return merchant || bankName || fallbackTitle;
 }
 
 function resolveCategory(guess: SlipCategory, validCategoryNames: Set<string> | undefined): string | undefined {
@@ -68,10 +119,13 @@ export function candidateToTransaction(candidate: SlipCandidate, options: Candid
     today = () => toLocalDateString(new Date()),
     learnedCategories,
     validCategoryNames,
+    fallbackCategories,
+    transferTitles,
+    accountNames,
   } = options;
 
-  const title = candidate.merchant?.trim() || candidate.bankName?.trim() || fallbackTitle;
   const type = candidate.type ?? "expense";
+  const title = slipTitle(candidate, type, fallbackTitle, transferTitles);
 
   // Bank name alone isn't worth a note -- it's already redundant with the
   // bank badge shown elsewhere (Import Preview, the notification-capture
@@ -100,14 +154,19 @@ export function candidateToTransaction(candidate: SlipCandidate, options: Candid
   const guessedCategory = type !== "transfer" && isSafeCategoryGuess(guess, type) ? guess.category : undefined;
   // A Review Queue correction is a person's explicit choice from their own
   // live category list — trust it directly, skip the guess-validation path.
-  const category =
+  const resolved =
     candidate.category?.trim() || (guessedCategory !== undefined ? resolveCategory(guessedCategory, validCategoryNames) : undefined);
+  // No real signal (or nothing usable for this direction): the user's own
+  // catch-all for the direction beats a blank or an expense "Others" on income.
+  const noSignal = !candidate.category?.trim() && (resolved === undefined || guess.source === "default");
+  const directionFallback = type === "transfer" ? undefined : fallbackCategories?.[type];
+  const category = noSignal && directionFallback ? directionFallback : resolved;
 
   return {
     title,
     amount: candidate.amount ?? 0,
     type,
-    account: defaultAccount,
+    account: bankAccount(accountNames, candidate) ?? defaultAccount,
     category,
     date: candidate.date ?? today(),
     time: candidate.time,

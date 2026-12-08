@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 
 import { db } from "@/database/db";
 import { useBankSelectionStore } from "@/features/finance/slipScanner/store/bankSelectionStore";
+import { useSlipOwnerStore } from "@/features/finance/slipScanner/store/slipOwnerStore";
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 import type { SlipExtractor } from "@/features/finance/slipScanner/services/slipExtractionProcessor";
 import { useLanguageStore } from "@/store/languageStore";
@@ -28,6 +29,7 @@ function file(name: string, content: string): File {
 
 beforeEach(async () => {
   useBankSelectionStore.getState().reset();
+  useSlipOwnerStore.getState().reset();
   useLanguageStore.setState({ language: "en" });
   useToastStore.setState({ toasts: [] });
   await db.slipScanRuns.clear();
@@ -148,6 +150,36 @@ describe("GalleryScanFlow", () => {
       expect(useToastStore.getState().toasts.map((toast) => toast.message)).toContain("Skipped 1 slip(s): no amount could be read"),
     );
     await waitFor(async () => expect(await db.slipScanCandidates.count()).toBe(0));
+  });
+
+  it("records a slip that pays the owner as money received, titled with the sender", async () => {
+    const user = userEvent.setup();
+    const extractor: SlipExtractor = async ({ assetId }) => ({
+      id: assetId,
+      assetId,
+      source: "ocr",
+      isDuplicate: false,
+      confidence: 90,
+      amount: assetId.startsWith("in") ? 500 : 120,
+      payer: assetId.startsWith("in") ? "Ms. Sample Sender" : "Mr. Testowner Q",
+      merchant: assetId.startsWith("in") ? "Mr. Testowner Example" : `Shop ${assetId}`,
+    });
+    render(<GalleryScanFlow extractor={extractor} />);
+
+    await user.click(screen.getByRole("button", { name: "Scan Gallery" }));
+    await user.click(screen.getByRole("button", { name: "Choose banks or dates" }));
+    await user.click(screen.getByRole("button", { name: "Start scan" }));
+
+    const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
+    await user.upload(fileInput, [
+      file("out1.jpg", "gallery-flow-out1"),
+      file("out2.jpg", "gallery-flow-out2"),
+      file("in.jpg", "gallery-flow-in"),
+    ]);
+
+    await waitFor(async () => expect(await db.transactions.count()).toBe(3));
+    const incoming = (await db.transactions.toArray()).find((tx) => tx.amount === 500);
+    expect(incoming).toMatchObject({ type: "income", title: "Ms. Sample Sender" });
   });
 
   it("imports slips a closed app left behind on the next open", async () => {

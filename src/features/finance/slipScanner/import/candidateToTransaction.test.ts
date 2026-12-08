@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 
-import { candidateToTransaction } from "./candidateToTransaction";
+import { candidateToTransaction, catchAllCategories } from "./candidateToTransaction";
 
 const candidate = (over: Partial<SlipCandidate>): SlipCandidate => ({
   id: "x",
@@ -156,5 +156,50 @@ describe("candidateToTransaction", () => {
     const tx = candidateToTransaction(candidate({ type: "transfer", merchant: "นาย สมชาย ใจดี", amount: 1300 }));
     expect(tx.type).toBe("transfer");
     expect(tx.category).toBeUndefined();
+  });
+  describe("names, catch-all categories and bank accounts", () => {
+    const titles = { expense: "Transfer", income: "Money received" };
+
+    it("titles a slip whose payee OCR could not read by direction and bank", () => {
+      expect(candidateToTransaction(candidate({ amount: 50, merchant: "EE HE", bankName: "KBank" }), { transferTitles: titles }).title).toBe(
+        "Transfer (KBank)",
+      );
+      expect(
+        candidateToTransaction(candidate({ amount: 50, merchant: "ก ข", type: "income" }), { transferTitles: titles }).title,
+      ).toBe("Money received");
+      expect(candidateToTransaction(candidate({ amount: 50, merchant: "Coffee Shop" }), { transferTitles: titles }).title).toBe(
+        "Coffee Shop",
+      );
+    });
+
+    it("uses the user's catch-all category when nothing better is guessed", () => {
+      const fallbackCategories = { expense: "อื่นๆ", income: "Other income" };
+      const valid = new Set(["Food", "อื่นๆ", "Other income"]);
+      const opts = { fallbackCategories, validCategoryNames: valid };
+      expect(candidateToTransaction(candidate({ amount: 10, merchant: "Somebody Unknown" }), opts).category).toBe("อื่นๆ");
+      expect(candidateToTransaction(candidate({ amount: 10, merchant: "Somebody Unknown", type: "income" }), opts).category).toBe(
+        "Other income",
+      );
+      expect(candidateToTransaction(candidate({ amount: 10, merchant: "Coffee Shop" }), opts).category).toBe("Food");
+      expect(candidateToTransaction(candidate({ amount: 10, merchant: "Me", type: "transfer" }), opts).category).toBeUndefined();
+    });
+
+    it("finds catch-all categories by name and direction", () => {
+      expect(
+        catchAllCategories([
+          { name: "Food", type: "expense" },
+          { name: "Others", type: "expense" },
+          { name: "รายได้อื่นๆ", type: "income" },
+        ]),
+      ).toEqual({ expense: "Others", income: "รายได้อื่นๆ" });
+    });
+
+    it("records a slip in the account named after its bank", () => {
+      const accountNames = ["Cash", "Bank", "KBank Savings", "SCB"];
+      expect(candidateToTransaction(candidate({ amount: 5, bankId: "kbank", bankName: "KBank" }), { accountNames }).account).toBe(
+        "KBank Savings",
+      );
+      expect(candidateToTransaction(candidate({ amount: 5, bankId: "bbl", bankName: "BBL" }), { accountNames }).account).toBe("Cash");
+    });
   });
 });
