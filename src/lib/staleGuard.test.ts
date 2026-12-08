@@ -28,7 +28,7 @@ describe("public/stale-guard.js", () => {
     vi.spyOn(window, "location", "get").mockReturnValue({ ...window.location, origin: "http://localhost", reload } as unknown as Location);
     new Function(source)();
   });
-  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.clearAllMocks(); listener && window.removeEventListener("error", listener, true); });
+  afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.clearAllMocks(); if (listener) window.removeEventListener("error", listener, true); });
 
   it("clears the worker and caches then reloads when an /assets file is missing", async () => {
     failLoad("script", "http://localhost/assets/index-OLD.js");

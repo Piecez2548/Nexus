@@ -10,9 +10,9 @@
     var url = target.src || target.href || "";
     if (url.indexOf(location.origin + "/assets/") !== 0) return;
     var last = 0;
-    try { last = Number(sessionStorage.getItem(KEY)) || 0; } catch (e) { /* storage blocked */ }
+    try { last = Number(sessionStorage.getItem(KEY)) || 0; } catch { /* storage blocked */ }
     if (Date.now() - last < WINDOW_MS) return;
-    try { sessionStorage.setItem(KEY, String(Date.now())); } catch (e) { /* best effort */ }
+    try { sessionStorage.setItem(KEY, String(Date.now())); } catch { /* best effort */ }
     var workers = navigator.serviceWorker && navigator.serviceWorker.getRegistrations
       ? navigator.serviceWorker.getRegistrations().then(function (list) { return Promise.all(list.map(function (r) { return r.unregister(); })); })
       : Promise.resolve();
