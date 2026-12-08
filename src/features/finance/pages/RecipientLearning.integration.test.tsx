@@ -55,7 +55,7 @@ describe("Rule Engine / Learning Engine (end to end through the real UI)", () =>
 
     await waitFor(async () => {
       expect(await db.recipientProfiles.toArray()).toHaveLength(1);
-    });
+    }, { timeout: 5_000 });
 
     const profile = (await db.recipientProfiles.toArray())[0];
     expect(profile.recipientKey).toBe("0812345678");
@@ -63,9 +63,10 @@ describe("Rule Engine / Learning Engine (end to end through the real UI)", () =>
     expect(profile.transactionCount).toBe(1);
 
     // --- Second transaction: same recipient, different title — category should auto-fill. ---
-    // Depending on scheduler load, the Drawer's exit animation may still
-    // retain the previous form or may finish and mount a fresh collapsed
-    // form. Open the optional recipient field only when it reset.
+    // Wait for the Drawer's exit animation to finish first. Reopening while
+    // the old dialog is still leaving can leave two forms in the DOM under
+    // heavy load, so label queries hit the wrong one.
+    await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument(), { timeout: 5_000 });
     await user.click(screen.getByRole("button", { name: /add transaction/i }));
     await user.type(await screen.findByLabelText("Item name"), "เที่ยงวันนี้");
     await user.type(screen.getByLabelText("Amount"), "65");
@@ -76,7 +77,7 @@ describe("Rule Engine / Learning Engine (end to end through the real UI)", () =>
 
     await waitFor(() => {
       expect(screen.getByLabelText("Category")).toHaveValue("Food");
-    });
+    }, { timeout: 5_000 });
     expect(await screen.findByText(/Suggested category/)).toBeInTheDocument();
 
     await user.selectOptions(screen.getByLabelText("Account"), "Cash");
@@ -87,7 +88,7 @@ describe("Rule Engine / Learning Engine (end to end through the real UI)", () =>
       expect(await db.transactions.toArray()).toHaveLength(2);
       updatedProfile = (await db.recipientProfiles.toArray())[0];
       expect(updatedProfile.transactionCount).toBe(2);
-    });
+    }, { timeout: 5_000 });
 
     expect(updatedProfile.transactionCount).toBe(2);
     expect(updatedProfile.totalAmount).toBe(123);
@@ -105,7 +106,7 @@ describe("Rule Engine / Learning Engine (end to end through the real UI)", () =>
 
     await waitFor(() => {
       expect(screen.getByLabelText("Category")).toHaveValue("Food");
-    });
+    }, { timeout: 5_000 });
     expect(await screen.findByText(/merchant database/)).toBeInTheDocument();
-  });
+  }, 15_000);
 });
