@@ -39,7 +39,7 @@ Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
 | F1 — Accounts + Net Worth tabs | Done | PR #29, shared `PageTabs` |
 | F2 — Categories + Merchants + Recipients tabs | Done | PR #30 |
 | F3 — Favorites as a Transactions tab | Done | PR #31; Finance menu 13 → 9 items |
-| Workouts route map loads on demand | In review | PR #32; Workouts chunk 190 → 37 KB |
+| Workouts route map loads on demand | Done | PR #32, merged 2026-12-08; Workouts chunk 190 → 37 KB |
 | Phase 2 visual redesign | Done | See the section above |
 
 ## Slip scanner, sync and Android — 2026-11-13 to 2026-11-14
