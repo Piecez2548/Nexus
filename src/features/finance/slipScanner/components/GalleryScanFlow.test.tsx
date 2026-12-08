@@ -22,16 +22,6 @@ const fakeExtractor: SlipExtractor = async ({ assetId }): Promise<SlipCandidate>
   payload: `verified-emvco-payload-${assetId}`,
 });
 
-const fakeOcrExtractor: SlipExtractor = async ({ assetId }): Promise<SlipCandidate> => ({
-  id: assetId,
-  assetId,
-  source: "ocr",
-  isDuplicate: false,
-  confidence: 90,
-  amount: 180,
-  merchant: `OCR Cafe ${assetId}`,
-});
-
 function file(name: string, content: string): File {
   return new File([content], name, { type: "image/jpeg" });
 }
@@ -41,6 +31,7 @@ beforeEach(async () => {
   useLanguageStore.setState({ language: "en" });
   useToastStore.setState({ toasts: [] });
   await db.slipScanRuns.clear();
+  await db.slipScanCandidates.clear();
   await db.slipScanCache.clear();
   await db.transactions.clear();
   await db.slipImportHistory.clear();
@@ -109,7 +100,7 @@ describe("GalleryScanFlow", () => {
     expect(useToastStore.getState().toasts.at(-1)?.message).toBe("No supported images were found in the selected folder");
   });
 
-  it("requires explicit confirmation before importing a verified QR candidate", async () => {
+  it("imports every scanned slip straight away, with no preview step", async () => {
     const user = userEvent.setup();
     render(<GalleryScanFlow extractor={fakeExtractor} />);
 
@@ -122,42 +113,44 @@ describe("GalleryScanFlow", () => {
     const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
     await user.upload(fileInput, [file("a.jpg", "gallery-flow-1"), file("b.jpg", "gallery-flow-2")]);
 
-    // The scan runs through useFullGalleryScan -> createScanSession (the
-    // same orchestrator a real native full-gallery scan would use), showing
-    // live progress while in flight.
-    await waitFor(() => expect(screen.getByText("Scan progress")).toBeInTheDocument());
-
-    // Manual scans always stop at review, including verified QR candidates.
-    await waitFor(() => expect(screen.getByText("Import preview")).toBeInTheDocument());
-    expect(await db.transactions.count()).toBe(0);
-
-    await user.click(screen.getByRole("button", { name: "Import 2 selected" }));
     await waitFor(async () => expect(await db.transactions.count()).toBe(2));
-
+    expect(screen.queryByText("Import preview")).not.toBeInTheDocument();
     const imported = await db.transactions.toArray();
     expect(imported.every((t) => t.title.startsWith("Coffee Shop"))).toBe(true);
+    // Imported slips leave the scan store, so the next open does not redo them.
+    await waitFor(async () => expect(await db.slipScanCandidates.count()).toBe(0));
   });
 
-  it("opens the review queue for OCR candidates instead of importing them silently", async () => {
+  it("imports OCR slips too and skips a slip whose amount could not be read", async () => {
     const user = userEvent.setup();
-    render(<GalleryScanFlow extractor={fakeOcrExtractor} />);
+    const extractor: SlipExtractor = async ({ assetId }) => ({
+      id: assetId,
+      assetId,
+      source: "ocr",
+      isDuplicate: false,
+      confidence: 90,
+      amount: assetId.startsWith("blank") ? undefined : 180,
+      merchant: `OCR Cafe ${assetId}`,
+    });
+    render(<GalleryScanFlow extractor={extractor} />);
 
     await user.click(screen.getByRole("button", { name: "Scan Gallery" }));
     await user.click(screen.getByRole("button", { name: "Choose banks or dates" }));
     await user.click(screen.getByRole("button", { name: "Start scan" }));
 
     const fileInput = document.querySelector('input[type="file"]') as HTMLInputElement;
-    await user.upload(fileInput, [file("ocr.jpg", "gallery-flow-ocr")]);
+    await user.upload(fileInput, [file("ocr.jpg", "gallery-flow-ocr"), file("blank.jpg", "gallery-flow-blank")]);
 
-    await waitFor(() => expect(screen.getByText("Import preview")).toBeInTheDocument());
-    expect(await db.transactions.count()).toBe(0);
-    await waitFor(() => expect(screen.getByText(/OCR Cafe ocr\.jpg/)).toBeInTheDocument());
-
-    await user.click(screen.getByRole("button", { name: "Import 1 selected" }));
     await waitFor(async () => expect(await db.transactions.count()).toBe(1));
+    const [imported] = await db.transactions.toArray();
+    expect(imported?.title).toMatch(/OCR Cafe/);
+    await waitFor(() =>
+      expect(useToastStore.getState().toasts.map((toast) => toast.message)).toContain("Skipped 1 slip(s): no amount could be read"),
+    );
+    await waitFor(async () => expect(await db.slipScanCandidates.count()).toBe(0));
   });
 
-  it("restores pending OCR candidates from a completed run", async () => {
+  it("imports slips a closed app left behind on the next open", async () => {
     const runId = await db.slipScanRuns.add({
       status: "completed",
       source: "native-media",
@@ -184,13 +177,8 @@ describe("GalleryScanFlow", () => {
 
     render(<GalleryScanFlow />);
 
-    // Restored silently: a "Review pending" button appears, and the preview
-    // opens only when the person taps it.
-    const reviewButton = await screen.findByRole("button", { name: /review/i });
+    await waitFor(async () => expect(await db.transactions.count()).toBe(1));
     expect(screen.queryByText("Import preview")).not.toBeInTheDocument();
-    await userEvent.setup().click(reviewButton);
-
-    await waitFor(() => expect(screen.getByText("Import preview")).toBeInTheDocument());
-    expect(screen.getByText(/OCR Cafe pending-ocr/)).toBeInTheDocument();
+    await waitFor(async () => expect(await db.slipScanCandidates.count()).toBe(0));
   });
 });

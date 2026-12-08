@@ -5,7 +5,6 @@ import { App } from "@capacitor/app";
 import { prewarmOcr } from "@/features/finance/slipScanner/engine/ocr/ocrWorkerPool";
 import ScanSuccessBurst from "@/features/finance/slipScanner/components/ScanSuccessBurst";
 import ScanProgressRing from "@/features/finance/slipScanner/components/ScanProgressRing";
-import ImportPreview from "@/features/finance/slipScanner/components/ImportPreview";
 import { useFullGalleryScan } from "@/features/finance/slipScanner/hooks/useFullGalleryScan";
 import { useSmartImport } from "@/features/finance/slipScanner/hooks/useSmartImport";
 import { isNativeGalleryAvailable } from "@/features/finance/slipScanner/gallery/pickImages";
@@ -25,20 +24,20 @@ import { useTranslation } from "@/i18n/useTranslation";
 import { decideScan } from "@/features/finance/slipScanner/schedule/scanScheduler";
 import { getDeviceState } from "@/features/finance/slipScanner/schedule/deviceState";
 import { useScanScheduleStore } from "@/features/finance/slipScanner/store/scanScheduleStore";
-import { isVerifiedQrCandidate } from "@/features/finance/slipScanner/ai/confidenceTier";
 import { scanCandidateRepository } from "@/features/finance/slipScanner/repositories/scanCandidateRepository";
 import ScannerDiagnosticsPanel from "@/features/finance/slipScanner/components/ScannerDiagnosticsPanel";
 import { runManualGalleryScan } from "@/features/finance/slipScanner/services/manualGalleryScan";
 import { AUTOMATIC_GALLERY_SCAN_MODE, scannerSafeVerificationMode } from "@/features/finance/slipScanner/services/scannerMode";
-import { mergeReviewQueue } from "@/features/finance/slipScanner/services/reviewQueue";
 import { recordScannerDiagnostic } from "@/features/finance/slipScanner/services/scannerDiagnostics";
 
 type Phase = "idle" | "banks";
 
 // React Strict Mode can mount the page twice in development. Keep the native
 // gallery scan single-flight at module scope so that never creates two scan
-// sessions or duplicate previews.
+// sessions or duplicate imports. The same goes for importing slips a closed
+// app left behind.
 let automaticScanInFlight = false;
+let restoreImportInFlight = false;
 
 const AUTO_SCAN_WINDOW_MS = 30 * 86_400_000;
 
@@ -84,8 +83,6 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
   const [runInBackground, setRunInBackground] = useState(false);
   const [burstCount, setBurstCount] = useState<number | null>(null);
   const [scanSettled, setScanSettled] = useState(false);
-  const [reviewCandidates, setReviewCandidates] = useState<SlipCandidate[]>([]);
-  const [reviewOpen, setReviewOpen] = useState(false);
   const autoImportStartedRef = useRef(false);
   const scanOriginRef = useRef<"manual" | "automatic">("manual");
 
@@ -188,24 +185,20 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [automaticScan]);
 
-  // Completed scans can leave OCR candidates waiting for a person to review.
-  // Restore them before allowing another scan so closing the app does not
-  // silently discard a financial record that still needs confirmation.
+  // A scan the app was closed during can leave finished slips behind. Import
+  // them on the next open the same way a scan that just ended would.
   useEffect(() => {
-    let active = true;
+    if (restoreImportInFlight) return;
+    restoreImportInFlight = true;
     void scanCandidateRepository
       .clearCancelledRuns()
       .then(() => scanCandidateRepository.listCompletedRuns())
-      .then((pending) => {
-        if (!active || pending.length === 0) return;
-        // Restored silently: the "Review pending" button shows the count, the
-        // sheet opens only when the person taps it.
-        // Merged under anything a scan already queued this session (newer wins).
-        setReviewCandidates((current) => mergeReviewQueue(pending, current));
+      .then((pending) => (pending.length > 0 ? importScanResults(pending) : undefined))
+      .finally(() => {
+        restoreImportInFlight = false;
       });
-    return () => {
-      active = false;
-    };
+    // Runs once per mount; importScanResults reads live state through refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Live "N photos in this range" estimate as the user adjusts the date
@@ -355,10 +348,27 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
     }
   }
 
-  // Gallery scans import verified QR candidates as soon as the scan settles.
-  // OCR and otherwise unverified candidates stay in the existing Import
-  // Preview so a person can correct and explicitly import them. Smart Import
-  // still owns validation, duplicate detection, history, and persistence.
+  // Every slip a scan finds goes straight in: Smart Import still owns
+  // validation, duplicate detection, history and persistence. A slip whose
+  // amount could not be read has nothing to record, so it is dropped and
+  // counted in a toast. Handled slips leave the scan store, so the next open
+  // does not import them again; if the import itself throws, they stay and
+  // are retried then.
+  async function importScanResults(candidates: SlipCandidate[]): Promise<void> {
+    const withAmount = candidates.filter((candidate) => (candidate.amount ?? 0) > 0);
+    const skipped = candidates.length - withAmount.length;
+    if (withAmount.length > 0) {
+      const result = await handleImport(withAmount);
+      if (!result) {
+        scanRef.current.reset({ preserveCandidateIds: candidates.map((candidate) => candidate.id) });
+        return;
+      }
+    }
+    if (skipped > 0) toast.info(t("slipScanner.galleryScan.skippedNoAmount", { count: skipped }));
+    await scanRef.current.removeCandidates(candidates.map((candidate) => candidate.id));
+    scanRef.current.reset();
+  }
+
   useEffect(() => {
     if (!scanSettled || autoImportStartedRef.current) return;
 
@@ -376,73 +386,19 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
       return;
     }
 
-    if (scanOriginRef.current === "manual") {
-      setReviewCandidates((pending) => mergeReviewQueue(pending, visibleCandidates));
-      if (visibleCandidates.length === 0) {
-        toast.error(t("slipScanner.galleryScan.noneFound"));
-        scan.reset();
-        return;
-      }
-      recordScannerDiagnostic("REVIEW_REACHED", { count: visibleCandidates.length });
-      scan.reset({ preserveCandidateIds: visibleCandidates.map((candidate) => candidate.id) });
-      setReviewOpen(true);
+    if (visibleCandidates.length === 0) {
+      // Nothing new is the normal outcome of a hands-free scan on open or
+      // resume, not worth a toast; a scan the person started says so.
+      if (scanOriginRef.current === "manual") toast.error(t("slipScanner.galleryScan.noneFound"));
+      scan.reset();
       return;
     }
 
-    const candidatesToImport = visibleCandidates.filter(isVerifiedQrCandidate);
-    const candidatesForReview = visibleCandidates.filter((candidate) => !isVerifiedQrCandidate(candidate));
-    // Added to the pending queue, never replacing it: an automatic scan that
-    // finds nothing new must not drop slips restored from an earlier scan.
-    setReviewCandidates((pending) => mergeReviewQueue(pending, candidatesForReview));
-    if (candidatesToImport.length === 0) {
-      if (visibleCandidates.length > 0) {
-        toast.error(t("slipScanner.galleryScan.noVerifiedQr"));
-        // A hands-free scan never pops the sheet open by itself: it leaves the
-        // "Review pending" button instead (a scan the person started opened
-        // the sheet above).
-        scan.reset({ preserveCandidateIds: candidatesForReview.map((candidate) => candidate.id) });
-      } else {
-        // Nothing new since the last scan is the normal outcome of a
-        // hands-free scan on open/resume, not an error worth a toast.
-        scan.reset();
-      }
-      return;
-    }
-
-    const skippedUnverified = visibleCandidates.length - candidatesToImport.length;
-    if (skippedUnverified > 0) {
-      toast.info(t("slipScanner.galleryScan.unverifiedSkipped", { count: skippedUnverified }));
-    }
-
-    void (async () => {
-      const result = await handleImport(candidatesToImport);
-      if (!result) {
-        scan.reset({ preserveCandidateIds: visibleCandidates.map((candidate) => candidate.id) });
-        setReviewCandidates((pending) => mergeReviewQueue(pending, visibleCandidates));
-        return;
-      }
-
-      const resolvedIds = new Set([
-        ...result.importedCandidateIds,
-        ...result.skippedDuplicates.map((item) => item.candidateId),
-      ]);
-      await scan.removeCandidates(resolvedIds);
-
-      const failedIds = new Set(result.failed.map((item) => item.candidateId));
-      const remaining = visibleCandidates.filter(
-        (candidate) => !resolvedIds.has(candidate.id) && (!isVerifiedQrCandidate(candidate) || failedIds.has(candidate.id)),
-      );
-      setReviewCandidates((pending) => mergeReviewQueue(pending.filter((candidate) => !resolvedIds.has(candidate.id)), remaining));
-      scan.reset({ preserveCandidateIds: remaining.map((candidate) => candidate.id) });
-    })();
+    void importScanResults(visibleCandidates);
     // scanSettled is the explicit completion signal from the scan promise, so
     // candidates are fully populated before this effect can import them.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scanSettled]);
-
-  function closeReview(): void {
-    setReviewOpen(false);
-  }
 
   const busy = scan.status === "running" || scan.status === "paused";
   // Shown only while actually in flight -- "completed"/"cancelled"/"error"
@@ -464,7 +420,7 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
           prewarmOcr();
           setPhase("banks");
         }}
-        disabled={busy || smartImport.running || reviewCandidates.length > 0}
+        disabled={busy || smartImport.running}
         className="flex items-center gap-2 rounded-xl border border-zinc-300 dark:border-zinc-700 px-4 py-2 transition hover:bg-zinc-100 dark:hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-60"
       >
         <Images size={18} className={isAutomaticScan ? "animate-pulse text-brand-400" : ""} />
@@ -478,16 +434,6 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
           className="min-h-11 rounded-xl border border-zinc-300 px-3 py-2 text-sm font-medium transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
         >
           {t("slipScanner.galleryScan.cancelAutoScan")}
-        </button>
-      )}
-
-      {reviewCandidates.length > 0 && !reviewOpen && (
-        <button
-          type="button"
-          onClick={() => setReviewOpen(true)}
-          className="rounded-xl border border-brand-300 px-4 py-2 font-medium text-brand-700 transition hover:bg-brand-50 dark:border-brand-700 dark:text-brand-300 dark:hover:bg-brand-950/30"
-        >
-          {t("slipScanner.galleryScan.reviewPending", { count: reviewCandidates.length })}
         </button>
       )}
 
@@ -537,26 +483,6 @@ export default function GalleryScanFlow({ extractor, automaticScan = true, initi
           onBackground={() => setRunInBackground(true)}
         />
       )}
-
-      <ImportPreview
-        open={reviewOpen}
-        onClose={closeReview}
-        candidates={reviewCandidates}
-        safeVerificationMode={scannerSafeVerificationMode}
-        onImport={async (selected) => {
-          const result = await handleImport(selected);
-          if (!result) return;
-
-          const resolvedIds = new Set([
-            ...result.importedCandidateIds,
-            ...result.skippedDuplicates.map((item) => item.candidateId),
-          ]);
-          await scan.removeCandidates(resolvedIds);
-          const remaining = reviewCandidates.filter((candidate) => !resolvedIds.has(candidate.id));
-          setReviewCandidates(remaining);
-          if (remaining.length === 0) setReviewOpen(false);
-        }}
-      />
 
       {scannerSafeVerificationMode && (
         <div role="status" className="fixed left-3 top-20 z-[80] max-w-sm rounded-xl border border-amber-500 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-950 shadow-lg dark:bg-amber-950 dark:text-amber-100">
