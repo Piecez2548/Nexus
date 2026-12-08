@@ -43,7 +43,7 @@ export default function ImportPreview({ open, onClose, candidates, onImport, saf
 
   return (
     <Drawer open={open} onClose={onClose}>
-      <div className="space-y-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-6">
+      <div className="space-y-4 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 sm:p-6">
         <div>
           <h2 className="text-xl font-bold">{t("slipScanner.importPreview.title")}</h2>
           <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{t("slipScanner.importPreview.subtitle")}</p>
@@ -118,7 +118,7 @@ export default function ImportPreview({ open, onClose, candidates, onImport, saf
 
               return (
                 <li key={candidate.id} className="flex items-center gap-2">
-                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl border border-zinc-200 dark:border-zinc-800 p-3">
+                  <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 p-2.5 sm:gap-3 sm:p-3">
                     <span
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded border ${
                         checked ? "border-brand-500 bg-brand-500 text-white" : "border-zinc-300 dark:border-zinc-600"
@@ -145,22 +145,12 @@ export default function ImportPreview({ open, onClose, candidates, onImport, saf
                       </span>
                     )}
 
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-medium">
+                        <span className="min-w-0 truncate font-medium">
                           {candidate.bankName ?? t("slipScanner.importPreview.unknownBank")}
                         </span>
-                        {candidate.type === "transfer" && (
-                          <span className="rounded bg-sky-500/20 px-1.5 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
-                            {t("slipScanner.importPreview.ownTransferBadge")}
-                          </span>
-                        )}
-                        {candidate.isDuplicate && (
-                          <span className="rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
-                            {t("slipScanner.importPreview.duplicateBadge")}
-                          </span>
-                        )}
-                        <span className="ml-auto text-xs text-zinc-400">
+                        <span className="ml-auto shrink-0 text-xs text-zinc-400">
                           {candidate.source === "qr"
                             ? t("slipScanner.importPreview.sourceQr")
                             : t("slipScanner.importPreview.sourceOcr")}
@@ -172,16 +162,28 @@ export default function ImportPreview({ open, onClose, candidates, onImport, saf
                           <span className="ml-2 text-xs text-brand-500">({candidate.category})</span>
                         )}
                       </div>
-                      <div className="flex items-center gap-3 text-sm">
-                        <span className="font-semibold">
+                      <div className="text-sm">
+                        <span className="whitespace-nowrap font-semibold tabular-nums">
                           {candidate.amount !== undefined
                             ? `${candidate.amount.toLocaleString()}${candidate.currency ? ` ${candidate.currency}` : ""}`
                             : "—"}
                         </span>
-                        <span className="text-zinc-500 dark:text-zinc-400">
-                          {[candidate.date, candidate.time].filter(Boolean).join(" ") || "—"}
-                        </span>
-                        <span className={`ml-auto text-xs font-medium ${TIER_CLASSES[confidenceTier(candidate)]}`}>
+                      </div>
+                      <div className="whitespace-nowrap text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+                        {[candidate.date, candidate.time].filter(Boolean).join(" ") || "—"}
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {candidate.type === "transfer" && (
+                          <span className="whitespace-nowrap rounded bg-sky-500/20 px-1.5 py-0.5 text-xs font-medium text-sky-700 dark:text-sky-300">
+                            {t("slipScanner.importPreview.ownTransferBadge")}
+                          </span>
+                        )}
+                        {candidate.isDuplicate && (
+                          <span className="whitespace-nowrap rounded bg-amber-500/20 px-1.5 py-0.5 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            {t("slipScanner.importPreview.duplicateBadge")}
+                          </span>
+                        )}
+                        <span className={`whitespace-nowrap text-xs font-medium ${TIER_CLASSES[confidenceTier(candidate)]}`}>
                           {t(`slipScanner.importPreview.tier.${confidenceTier(candidate)}`)} · {candidate.confidence}%
                         </span>
                       </div>
