@@ -14,6 +14,20 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 
 **Last Updated:** 2026-12-08
 
+## Slip scanner fixes and CI repair — 2026-12-08
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| Flaky integration tests | Done | PR #41 |
+| Slip date falls back to the photo date | Done | PR #43 |
+| Gallery photo thumbnails in Import Preview | Done | PR #44 |
+| Import Preview row layout on phones | Done | PR #45 |
+| E2E specs follow the darker theme (CI green) | Done | PRs #46, #47 |
+| OCR at 1600 px vs 1200 px | Measured, not adopted | 24-slip sample: 13 vs 9 exact names, mixed per slip, about 1.8× pixels |
+| Notifications-bell e2e flake | In review | PR #48; 8/8 passes locally with retries off |
+| Clear remaining lint warnings | In review | PR #49; oxlint reports 0 warnings |
+| Phone check of these fixes with real slips | Planned | Waiting for the phone |
+
 ## Phase 2 visual redesign — 2026-12-07
 
 | Task | Status | Scope / evidence |

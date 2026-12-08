@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-08 — Slip scanner fixes and CI repair (PRs #41 to #47)
+
+- **Slip date (#43).** When OCR finds no date on a slip, the candidate takes the photo's own date (`withPhotoDate`) instead of being left undated.
+- **Gallery thumbnails (#44).** Import Preview rows for native gallery scans show the photo again: it is read back by its MediaStore id only when the row is shown, shrunk to a small JPEG, and kept in a bounded cache (120 entries, 2 reads at a time, bytes wiped after use, evicted URLs revoked). Nothing new is stored.
+- **Preview row layout (#45).** Rows no longer wrap awkwardly on phones: bank, merchant, amount and date sit on their own lines, and badges wrap as chips.
+- **Tests (#41, #46, #47).** Two flaky integration tests were stabilized. Three e2e specs still expected the old navy theme colors after #40, which kept CI red on `main`; they now expect the near-black purple values.
+- **OCR resolution checked, not changed.** Reading slips at 1600 px instead of 1200 px read more names exactly in a 24-slip sample (13 vs 9), but per slip it was mixed (5 better, 4 worse) for about 1.8× the pixels. The OCR settings stay as they are.
+- Docs: roadmap synced (#42). Open for review: the notifications-bell e2e test waits for the saved budget before leaving the page (#48), and the last lint warnings are cleared (#49).
+
 ## 2026-12-08 — Darker purple dark theme
 
 - Dark mode moves from deep navy to a near-black deep purple, at the user's request: canvas `#0a0710`, surface `#150f1f`, line `#2a2139`, muted text `#b0a7c4`. The violet action deepens from `#7357ff` to `#6a3df0`; white on it is 5.9:1. The browser `theme-color` follows the new canvas.
