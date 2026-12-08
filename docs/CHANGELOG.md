@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08 — Darker purple dark theme
+
+- Dark mode moves from deep navy to a near-black deep purple, at the user's request: canvas `#0a0710`, surface `#150f1f`, line `#2a2139`, muted text `#b0a7c4`. The violet action deepens from `#7357ff` to `#6a3df0`; white on it is 5.9:1. The browser `theme-color` follows the new canvas.
+- Input borders rise to `#6e6090` (3.3:1 against the surface). Muted text stays above 7:1 on every dark surface.
+- Only `nexusTheme.css` values change. Light, System and Mono themes, semantic colors, data and routes are unchanged.
+
 ## 2026-12-08 — Load only the active language
 
 - The full-app translations are split into one dictionary per language (`src/i18n/locales/en.ts`, `th.ts`, built from per-namespace `*.en.ts` / `*.th.ts` files). `catalog.ts` loads only the active one; the other loads when the user switches language.
