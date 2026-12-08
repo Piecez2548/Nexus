@@ -5,7 +5,7 @@
 ### Phase 2 visual redesign (2026-12-07)
 - [x] Navy/violet palette, dashboard layout, shell (profile/XP card, Ctrl/⌘K search) and the remaining pages: PRs #34 to #38, merged 2026-12-08.
 - [x] Android build and phone check on the new theme: Nexus Finance installed and checked by the user on 2026-12-08.
-- [ ] **In review (PR #40):** dark mode moves from navy to a near-black deep purple, at the user's request.
+- [x] Dark mode moves from navy to a near-black deep purple, at the user's request (PR #40, merged 2026-12-08).
 
 ### Finance redesign, Phase 0 follow-ups (2026-12-07)
 Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
@@ -21,14 +21,15 @@ Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
 ### Product entry and ScreenTutor integrity (2026-10-02)
 - [x] Make Nexus All the shared web/native root and move ScreenTutor to `/screentutor`; update SPA shell and PWA identity.
 - [x] Remove automatic canned analysis. Require real desktop capture, OCR text, and validated Ollama output; label provenance and fail safely on unavailable/error responses.
-- [ ] **Planned:** verify Electron capture/Ollama end-to-end and Android launch on supported devices; route-config tests do not substitute for runtime validation.
-- [ ] **Planned:** complete full Vitest suite and investigate the known TopBar lazy-loading instability if reproduced.
+- [x] ~~Verify Electron capture/Ollama end-to-end~~ — no longer applies: the Electron desktop app and ScreenTutor were dropped during the 2026-11-14 consolidation. Android launch is verified: the hub (`com.nexus.app`) and Nexus Finance APKs were built and installed on a phone on 2026-12-08.
+- [x] Full Vitest suite completes: 453 files / 2903 tests passed on 2026-12-08. The TopBar lazy-loading instability did not reproduce.
 
 This roadmap is a historical backlog plus current follow-ups, not a complete current product certification. For the current routing/product identity, audit findings, and verification limits see [FULL_SYSTEM_AUDIT_2026-09-30.md](FULL_SYSTEM_AUDIT_2026-09-30.md).
 
 ### Slip scanner reliability follow-up (2026-09-30)
 - [x] Correct explicit scan behavior, local-day inclusive date ranges, web folder selection where supported, and recoverable OCR worker startup failure. Targeted build/tests/lint passed; details in [scanner fix report](SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md).
-- [ ] **Planned:** resolve Gradle loopback failure, build/install the changed Android APK, and verify the explicit native gallery scan and real slips on-device. `cap sync` alone is not an APK build.
+- [x] Gradle builds work again: Android APKs were built and installed with `scripts/build-android.ps1` several times up to 2026-12-08.
+- [ ] **Planned:** verify the explicit native gallery scan with real slips on the phone (needs the user's own slips).
 - [ ] **Planned:** confirm folder selection behavior in supported web browsers and document per-browser fallback.
 
 ## Overview

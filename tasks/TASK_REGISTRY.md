@@ -23,7 +23,7 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 | Shell: profile/XP card, Ctrl/⌘K search, initial avatar | Done | PR #36 |
 | Carry the theme to the remaining pages | Done | PR #37; light/dark checked on main pages |
 | Phone/APK check on the new theme | Done | Nexus Finance installed; checked by the user on 2026-12-08 |
-| Near-black deep purple dark mode | In review | PR #40, `nexusTheme.css` values only |
+| Near-black deep purple dark mode | Done | PR #40, merged 2026-12-08; `nexusTheme.css` values only |
 
 ## Finance redesign, Phase 0 follow-ups — 2026-12-07
 
