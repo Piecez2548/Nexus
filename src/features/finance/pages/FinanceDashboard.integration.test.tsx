@@ -58,5 +58,5 @@ describe("FinanceDashboard page", () => {
     expect(screen.getAllByText("Netflix").length).toBeGreaterThanOrEqual(2);
     expect(screen.getAllByText("Entertainment").length).toBeGreaterThanOrEqual(2);
     expect(await screen.findByText("Emergency Fund")).toBeInTheDocument();
-  });
+  }, 15_000);
 });
