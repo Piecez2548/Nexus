@@ -23,6 +23,9 @@ test.describe("top bar", () => {
     await page.getByLabel("Category").selectOption({ label: "Food" });
     await page.getByLabel("Amount").fill("100");
     await page.getByRole("button", { name: "Save" }).click();
+    // Wait for the budget to be stored before leaving the page; navigating
+    // straight away could drop the write and leave nothing to alert on.
+    await expect(page.getByRole("table").getByText("฿0 / ฿100")).toBeVisible();
 
     await page.goto("/transactions");
     await page.getByRole("button", { name: "Add Transaction" }).click();
