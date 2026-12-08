@@ -37,33 +37,33 @@
   --color-zinc-950: #0c0b10;
 }
 
-/* Dark theme: deep navy with a violet accent (Phase 2 redesign, 2026-12-07).
+/* Dark theme: near-black deep purple with a violet accent (2026-12-08).
    The zinc ramp is remapped so every existing dark: utility picks it up. */
 :root.dark, :root[data-tools-theme="dark"] {
-  --color-zinc-400: #c3c7e3;
-  --color-zinc-500: #a9aed0;
-  --main-action-bg: #7357ff;
+  --color-zinc-400: #cdc6dd;
+  --color-zinc-500: #b0a7c4;
+  --main-action-bg: #6a3df0;
   --main-action-ink: #ffffff;
   --main-focus: #b39dff;
   --main-accent-text: #b39dff;
   --main-warning-text: #fcd34d;
   --main-warning-bg: #2d2612;
   --main-warning-border: #a27822;
-  --main-control-border: #4a5080;
-  --main-header-wash: #14172e;
+  --main-control-border: #6e6090;
+  --main-header-wash: #150f1f;
 }
 
 :root.dark:not(.mono), :root[data-tools-theme="dark"]:not(.mono) {
   --color-brand-400: #b39dff;
-  --color-brand-500: #7357ff;
-  --color-brand-600: #6a4cf5;
-  --color-brand-700: #5236d6;
-  --color-brand-glow: #7357ff;
-  --color-zinc-600: #6a70a0;
-  --color-zinc-700: #333860;
-  --color-zinc-800: #222645;
-  --color-zinc-900: #14172e;
-  --color-zinc-950: #0b0d1e;
+  --color-brand-500: #6a3df0;
+  --color-brand-600: #5f33e0;
+  --color-brand-700: #4a26b8;
+  --color-brand-glow: #6a3df0;
+  --color-zinc-600: #6e6285;
+  --color-zinc-700: #362b47;
+  --color-zinc-800: #221a30;
+  --color-zinc-900: #150f1f;
+  --color-zinc-950: #0a0710;
 }
 
 :root.mono {
@@ -96,13 +96,13 @@
 }
 :root.dark, :root[data-tools-theme="dark"] {
   color-scheme: dark;
-  --nexus-bg: #0b0d1e;
-  --nexus-surface: #14172e;
-  --nexus-surface-alt: #10132a;
-  --nexus-ink: #eef0fb;
-  --nexus-muted: #a9aed0;
-  --nexus-line: #262a4b;
-  --nexus-accent-hover: #6a4cf5;
+  --nexus-bg: #0a0710;
+  --nexus-surface: #150f1f;
+  --nexus-surface-alt: #110c19;
+  --nexus-ink: #f1eef7;
+  --nexus-muted: #b0a7c4;
+  --nexus-line: #2a2139;
+  --nexus-accent-hover: #5f33e0;
   --nexus-shadow: 0 24px 70px #0008;
 }
 :root.mono {

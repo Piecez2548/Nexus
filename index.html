@@ -21,7 +21,7 @@
         document.documentElement.classList.toggle("dark", isDark);
         document.documentElement.classList.toggle("mono", savedTheme === "mono");
         // Keep in sync with themeColorFor() in src/utils/theme.ts.
-        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", savedTheme === "mono" ? "#fafafa" : isDark ? "#0b0d1e" : "#f5f7f4");
+        document.querySelector('meta[name="theme-color"]')?.setAttribute("content", savedTheme === "mono" ? "#fafafa" : isDark ? "#0a0710" : "#f5f7f4");
       } catch { document.documentElement.classList.add("dark"); }
     </script>
     <style id="entry-shell-style">
