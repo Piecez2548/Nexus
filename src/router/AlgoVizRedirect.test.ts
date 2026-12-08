@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { algoVizTarget } from "./AlgoVizRedirect";
+import { algoVizTarget } from "./algoVizTarget";
 
 describe("algoVizTarget", () => {
   it.each([
