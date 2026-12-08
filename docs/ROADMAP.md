@@ -2,6 +2,14 @@
 
 **Last Updated:** 2026-12-08
 
+### Slip scanner fixes and CI repair (2026-12-08)
+- [x] A slip with no readable date takes the photo's date (PR #43).
+- [x] Native gallery scans show photo thumbnails in Import Preview (PR #44).
+- [x] Import Preview rows fit phone widths (PR #45).
+- [x] CI green again on `main`: flaky integration tests (PR #41) and e2e specs updated for the darker theme (PRs #46, #47).
+- [ ] **Planned:** install the Finance APK with these fixes on the phone and check them with real slips (waiting for the phone).
+- [ ] In review: notifications-bell e2e flake (PR #48), last lint warnings (PR #49).
+
 ### Phase 2 visual redesign (2026-12-07)
 - [x] Navy/violet palette, dashboard layout, shell (profile/XP card, Ctrl/⌘K search) and the remaining pages: PRs #34 to #38, merged 2026-12-08.
 - [x] Android build and phone check on the new theme: Nexus Finance installed and checked by the user on 2026-12-08.

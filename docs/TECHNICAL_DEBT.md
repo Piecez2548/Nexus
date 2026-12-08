@@ -1,12 +1,13 @@
 # Technical Debt
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-08
 
 ## December 7 redesign findings
 
-- **Both languages' translations load at startup.** `src/i18n/translations.ts` merges every EN and TH namespace into one chunk (about 270 KB, 57 KB gzip). Loading only the active language would save about 28 KB gzip but needs async loading at boot and on language switch. The locale files keep EN and TH side by side on purpose (for parity), so a split means restructuring them. Planned, not started.
+- ~~**Both languages' translations load at startup.**~~ Resolved by PR #39: only the active language loads.
 - **Old finance routes live on as redirects.** `/net-worth`, `/merchants`, `/recipients` and `/favorites` redirect to their tab (`?tab=`). Global search still links to `/recipients`, and the quick-add e2e spec opens `/favorites`; both work through the redirect.
-- **Known e2e flakes under load:** the AI Analytics empty-state spec and the formal-theme `main h1` check sometimes time out during a full parallel run and pass on rerun.
+- **Known e2e flakes under load:** the AI Analytics empty-state spec and the formal-theme `main h1` check sometimes time out during a full parallel run and pass on rerun. The header notifications-bell test also failed first-try on CI; its cause (navigating before the budget write finished) is fixed in PR #48, in review.
+- **OCR reads some slip names inexactly.** A 24-slip sample read 9 names exactly at 1200 px. A higher resolution helped some slips and hurt others, so it was not adopted; better name accuracy needs another approach. Planned, not started.
 - **Startup `asyncState` chunk checked:** it is Dexie (92 KB) plus the app lock, both needed at startup. No action.
 
 ## November 13–14 slip scanner, sync and Android findings
