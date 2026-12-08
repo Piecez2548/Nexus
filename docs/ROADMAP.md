@@ -21,7 +21,7 @@ Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
 ### Product entry and ScreenTutor integrity (2026-10-02)
 - [x] Make Nexus All the shared web/native root and move ScreenTutor to `/screentutor`; update SPA shell and PWA identity.
 - [x] Remove automatic canned analysis. Require real desktop capture, OCR text, and validated Ollama output; label provenance and fail safely on unavailable/error responses.
-- [x] ~~Verify Electron capture/Ollama end-to-end~~ — no longer applies: the Electron desktop app and ScreenTutor were dropped during the 2026-11-14 consolidation. Android launch is verified: the hub (`com.nexus.app`) and Nexus Finance APKs were built and installed on a phone on 2026-12-08.
+- [x] ~~Verify Electron capture/Ollama end-to-end~~ — no longer applies: the Electron desktop app and ScreenTutor were dropped during the 2026-11-14 consolidation. Android install is covered: the hub (`com.nexus.app`) and Nexus Finance APKs were built and installed on a phone on 2026-12-08.
 - [x] Full Vitest suite completes: 453 files / 2903 tests passed on 2026-12-08. The TopBar lazy-loading instability did not reproduce.
 
 This roadmap is a historical backlog plus current follow-ups, not a complete current product certification. For the current routing/product identity, audit findings, and verification limits see [FULL_SYSTEM_AUDIT_2026-09-30.md](FULL_SYSTEM_AUDIT_2026-09-30.md).
