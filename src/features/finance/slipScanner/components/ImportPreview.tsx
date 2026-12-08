@@ -4,6 +4,7 @@ import Drawer from "@/components/ui/Drawer";
 import { confidenceTier, type ConfidenceTier } from "@/features/finance/slipScanner/ai/confidenceTier";
 import ReviewEditForm from "@/features/finance/slipScanner/components/ReviewEditForm";
 import { useImportPreview } from "@/features/finance/slipScanner/hooks/useImportPreview";
+import { useSlipThumbnail } from "@/features/finance/slipScanner/hooks/useSlipThumbnail";
 import type { SlipCandidate } from "@/features/finance/slipScanner/models/slipCandidate";
 import type { DuplicateFilter } from "@/features/finance/slipScanner/preview/importPreview";
 import { useTranslation } from "@/i18n/useTranslation";
@@ -29,6 +30,17 @@ const FILTER_LABEL_KEY: Record<DuplicateFilter, string> = {
   unique: "slipScanner.importPreview.filterUnique",
   duplicates: "slipScanner.importPreview.filterDuplicates",
 };
+
+// Per-row so each row can load its own photo (gallery scans keep no image).
+function SlipThumbnail({ candidate }: { candidate: SlipCandidate }) {
+  const url = useSlipThumbnail(candidate);
+  if (url) return <img src={url} alt="" className="h-12 w-12 shrink-0 rounded-lg object-cover" />;
+  return (
+    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-400 dark:bg-zinc-800">
+      <ImageOff size={18} />
+    </span>
+  );
+}
 
 const pillButton =
   "rounded-lg border border-zinc-300 dark:border-zinc-700 px-3 py-1.5 text-sm font-medium transition hover:border-brand-500 hover:text-brand-500";
@@ -133,17 +145,7 @@ export default function ImportPreview({ open, onClose, candidates, onImport, saf
                       className="sr-only"
                     />
 
-                    {candidate.thumbnailUrl ? (
-                      <img
-                        src={candidate.thumbnailUrl}
-                        alt=""
-                        className="h-12 w-12 shrink-0 rounded-lg object-cover"
-                      />
-                    ) : (
-                      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-zinc-100 text-zinc-400 dark:bg-zinc-800">
-                        <ImageOff size={18} />
-                      </span>
-                    )}
+                    <SlipThumbnail candidate={candidate} />
 
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
