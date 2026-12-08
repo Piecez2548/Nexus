@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Play, Pause, Square } from "lucide-react";
 
 import { useGpsTracker } from "@/features/workouts/gps/useGpsTracker";
-import WorkoutRouteMap from "@/features/workouts/components/WorkoutRouteMap";
+import WorkoutRouteMap from "@/features/workouts/components/LazyWorkoutRouteMap";
 import { useToast } from "@/hooks/useToast";
 import { useTranslation } from "@/i18n/useTranslation";
 import { toErrorMessage } from "@/utils/asyncState";

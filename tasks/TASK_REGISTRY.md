@@ -14,21 +14,33 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 
 **Last Updated:** 2026-12-07
 
-## Load only the active language — 2026-12-08
-
-| Task | Status | Scope / evidence |
-|---|---|---|
-| Split translations per language and load on demand | In review | `src/i18n/catalog.ts`; startup saves ~21 KB gzip (th) / ~25 KB (en) |
-
 ## Phase 2 visual redesign — 2026-12-07
 
 | Task | Status | Scope / evidence |
 |---|---|---|
-| Navy/violet palette and summary cards | In review | PR #34 |
-| Dashboard layout from the reference image | In review | PR #35 |
-| Shell: profile/XP card, Ctrl/⌘K search, initial avatar | In review | PR #36 |
-| Carry the theme to the remaining pages | In review | PR #37; light/dark checked on main pages |
+| Navy/violet palette and summary cards | Done | PR #34 |
+| Dashboard layout from the reference image | Done | PR #35 |
+| Shell: profile/XP card, Ctrl/⌘K search, initial avatar | Done | PR #36 |
+| Carry the theme to the remaining pages | Done | PR #37; light/dark checked on main pages |
 | Phone/APK check on the new theme | Planned | |
+
+## Finance redesign, Phase 0 follow-ups — 2026-12-07
+
+Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
+
+| Task | Status | Scope / evidence |
+|---|---|---|
+| A — Idle sync stops reloading every store | Done | PR #24 |
+| B — Lazy Dashboard charts and `LazyMotion` | Done | PR #25, PR #28; startup 379 → 354 KB gzip |
+| B — Load only the active language | In review | PR #39, `src/i18n/catalog.ts`; startup ~21 KB gzip less (th) / ~25 KB (en) |
+| C — Finance app hides hub menus and panels | Done | PR #26 |
+| D — Merge Finance Dashboard into Dashboard | Won't do | Nexus is a whole-life hub |
+| E — Trim AI Analytics | Won't do | All 13 sections kept |
+| F1 — Accounts + Net Worth tabs | Done | PR #29, shared `PageTabs` |
+| F2 — Categories + Merchants + Recipients tabs | Done | PR #30 |
+| F3 — Favorites as a Transactions tab | Done | PR #31; Finance menu 13 → 9 items |
+| Workouts route map loads on demand | Done | PR #32, merged 2026-12-08; Workouts chunk 190 → 37 KB |
+| Phase 2 visual redesign | Done | See the section above |
 
 ## Slip scanner, sync and Android — 2026-11-13 to 2026-11-14
 

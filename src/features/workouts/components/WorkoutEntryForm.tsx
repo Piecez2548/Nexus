@@ -6,7 +6,7 @@ import { workoutEntrySchema, type WorkoutEntryFormData } from "@/features/workou
 import { useWorkoutEntryStore } from "@/features/workouts/store/workoutEntryStore";
 import { useWorkoutExerciseStore } from "@/features/workouts/store/workoutExerciseStore";
 import { computeCaloriesBurned } from "@/features/workouts/utils/calorieCalc";
-import WorkoutRouteMap from "@/features/workouts/components/WorkoutRouteMap";
+import WorkoutRouteMap from "@/features/workouts/components/LazyWorkoutRouteMap";
 import { numberOrUndefined } from "@/utils/numberField";
 import { toErrorMessage } from "@/utils/asyncState";
 import { toLocalDateString } from "@/utils/localDate";
