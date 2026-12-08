@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-08 — Load only the active language
+
+- The full-app translations are split into one dictionary per language (`src/i18n/locales/en.ts`, `th.ts`, built from per-namespace `*.en.ts` / `*.th.ts` files). `catalog.ts` loads only the active one; the other loads when the user switches language.
+- Startup JS drops by about 21 KB gzip for Thai (the default) and 25 KB for English: the old shared `useTranslation` chunk was 274 KB raw / 59 KB gzip with both languages; now `th` is 139 KB / 25 KB and `en` 72 KB / 21 KB.
+- `useTranslation` suspends on the first render until the dictionary arrives. `setLanguage` loads the new dictionary before switching, so a switch never shows missing strings; offline without the chunk, the language stays as it was. Login and auth screens still use the small static entry dictionary.
+- No data, store-shape or route changes.
+
 ## 2026-12-07 — Phase 2 redesign (PRs #34 to #38)
 
 - **Palette and cards (#34).** Dark mode moves to deep navy with a violet accent (`#7357ff`). The zinc and brand ramps are remapped in `nexusTheme.css`, so every page picks it up without per-component changes. Summary cards gain trend lines. Light, System and Mono themes are kept.

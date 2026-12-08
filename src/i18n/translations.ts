@@ -1,27 +1,8 @@
-// Two full dictionaries rather than a general-purpose i18n library — this
-// app only ever needs an EN/TH toggle. Domain modules keep edits scoped
-// while this facade preserves the original translations[language] API.
-import { coreTranslations } from "./locales/core";
-import { financeTranslations } from "./locales/finance";
-import { lifeTranslations } from "./locales/life";
-import { securityTranslations } from "./locales/security";
-import { aiAnalyticsTranslations } from "./locales/aiAnalytics";
+// Both full dictionaries, for parity tests and tooling. App code loads one
+// language at a time through catalog.ts; do not import this from app code.
+import en from "./locales/en";
+import th from "./locales/th";
 
-export const translations = {
-  en: {
-    ...coreTranslations.en,
-    ...financeTranslations.en,
-    ...lifeTranslations.en,
-    ...securityTranslations.en,
-    ...aiAnalyticsTranslations.en,
-  },
-  th: {
-    ...coreTranslations.th,
-    ...financeTranslations.th,
-    ...lifeTranslations.th,
-    ...securityTranslations.th,
-    ...aiAnalyticsTranslations.th,
-  },
-} as const;
+export const translations = { en, th } as const;
 
 export type TranslationKey = string;

@@ -13,7 +13,7 @@ Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
 - [x] C — Nexus Finance hides the personal hub menus and Dashboard panels; the hub keeps them (PR #26).
 - [x] F — Small finance pages joined into tabbed pages with the shared `PageTabs`: Accounts + Net Worth (PR #29), Categories + Merchants + Recipients (PR #30), Transactions + Favorites (PR #31). The Finance menu went from 13 items to 9; old URLs redirect.
 - [x] The Workouts route map (Leaflet) loads only when a route is shown (PR #32, merged 2026-12-08).
-- [ ] **Planned:** load only the active language's translations (about 28 KB gzip at startup). Needs async dictionary loading at boot and on language switch.
+- [ ] **In review (PR #39):** load only the active language's translations. Startup JS drops by about 21 KB gzip (Thai) / 25 KB (English); the other language loads on switch.
 - [x] Phase 2 visual redesign: see the section above.
 - Not doing: D (merge Finance Dashboard into Dashboard), because Nexus is a whole-life hub. E (trim AI Analytics), because all 13 sections stay.
 
@@ -210,7 +210,7 @@ Removed because they overlapped with the separate XAU Dashboard (Dexie v28 drops
 
 - **Scan only the chosen banks' albums** — implemented in PR #18, in review; needs an on-device check.
 - ~~Consolidate the code shared with the Nexus Main repository~~ — done 2026-11-15 ([plan](CONSOLIDATION_PLAN_2026-11-14.md)).
-- **Own-account transfer detection** — a transfer to the user's own account (e.g. the 1,300 THB K PLUS slip) should not count as an expense.
+- ~~**Own-account transfer detection**~~ — done 2026-11-14 (`src/features/finance/utils/ownTransfer.ts`): a transfer to the user's own account is not counted as an expense.
 - **Credit-card statement import from PDF** and **month-over-month spending comparison**.
 
 ## Future

@@ -32,7 +32,7 @@ Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
 |---|---|---|
 | A — Idle sync stops reloading every store | Done | PR #24 |
 | B — Lazy Dashboard charts and `LazyMotion` | Done | PR #25, PR #28; startup 379 → 354 KB gzip |
-| B — Load only the active language | Planned | About 28 KB gzip; needs async dictionary loading |
+| B — Load only the active language | In review | PR #39, `src/i18n/catalog.ts`; startup ~21 KB gzip less (th) / ~25 KB (en) |
 | C — Finance app hides hub menus and panels | Done | PR #26 |
 | D — Merge Finance Dashboard into Dashboard | Won't do | Nexus is a whole-life hub |
 | E — Trim AI Analytics | Won't do | All 13 sections kept |
@@ -54,7 +54,7 @@ Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
 | K PLUS payee, reference and amount fixes | Done | Parser version 4; checked against the OCR text of 5 real slips |
 | Scan only the chosen banks' albums | In review | PR #18; on-device check pending |
 | Consolidate code shared with the Nexus Main repo | Done | Nexus builds both apps; Nexus-Main archived 2026-11-15 |
-| Own-account transfer detection | Planned | |
+| Own-account transfer detection | Done | `ownTransfer.ts` (+tests), 2026-11-14 |
 | Investigate WebView crash after biometric unlock | Planned | Needs the phone |
 
 ## Release readiness coordination — 2026-09-12
