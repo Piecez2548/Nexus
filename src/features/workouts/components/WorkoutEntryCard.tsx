@@ -3,7 +3,7 @@ import { Pencil, Trash2, Flame, Clock, Repeat } from "lucide-react";
 import { useWorkoutEntryStore } from "@/features/workouts/store/workoutEntryStore";
 import { useWorkoutExerciseStore } from "@/features/workouts/store/workoutExerciseStore";
 import { getWorkoutIcon } from "@/features/workouts/constants/icons";
-import WorkoutRouteMap from "@/features/workouts/components/WorkoutRouteMap";
+import WorkoutRouteMap from "@/features/workouts/components/LazyWorkoutRouteMap";
 import IconBadge from "@/components/ui/IconBadge";
 import { toErrorMessage } from "@/utils/asyncState";
 import { useToast } from "@/hooks/useToast";
