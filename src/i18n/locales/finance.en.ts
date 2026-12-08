@@ -505,6 +505,7 @@ export const financeEn = {
       importFailed: "Couldn't import {{failed}} slip(s) — check the amount and try again",
       importedWithDuplicates: "Imported {{count}} transaction(s) — {{duplicates}} already existed and were skipped",
       allDuplicates: "{{duplicates}} slip(s) already exist as transactions — nothing new to import",
+      skippedNoAmount: "Skipped {{count}} slip(s): no amount could be read",
       permissionDenied: "Photo access was denied. Allow photo access in Android settings, then try Scan Gallery again.",
       permissionBlocked: "Photo access is blocked. Open Android Settings and allow Nexus to access photos, then retry.",
       permissionUnavailable: "Nexus could not access Android photos. Please retry; if this continues, contact support.",

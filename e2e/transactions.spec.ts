@@ -108,14 +108,16 @@ test.describe("transaction lifecycle", () => {
     await expect(page.getByText("Scan progress")).toBeVisible();
   });
 
-  test("selecting multiple slips from the gallery starts a batch scan and shows a review list", async ({ page }) => {
+  test("a batch scan settles without a preview step and reports slips it could not read", async ({ page }) => {
     await page.goto("/transactions");
 
     await page.locator("button").filter({ hasText: "Scan Gallery" }).click();
     await chooseSlipFolder(page, 2);
 
     await expect(page.getByText("Scan progress")).toBeVisible();
-    await expect(page.getByText("Import preview")).toBeVisible({ timeout: 60000 });
-    await expect(page.getByRole("button", { name: /Import \d+ selected/ })).toBeVisible();
+    // The test images are blank, so no amount is read: they are skipped and
+    // counted instead of opening a review list.
+    await expect(page.getByText(/Skipped \d+ slip\(s\): no amount could be read/)).toBeVisible({ timeout: 60000 });
+    await expect(page.getByText("Import preview")).toBeHidden();
   });
 });

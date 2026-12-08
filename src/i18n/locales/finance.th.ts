@@ -505,6 +505,7 @@ export const financeTh = {
       importFailed: "นำเข้าไม่สำเร็จ {{failed}} รายการ — ตรวจสอบจำนวนเงินแล้วลองใหม่",
       importedWithDuplicates: "นำเข้า {{count}} รายการแล้ว — ข้าม {{duplicates}} รายการที่มีอยู่แล้ว",
       allDuplicates: "สลิป {{duplicates}} รายการมีอยู่ในระบบแล้ว — ไม่มีรายการใหม่ให้นำเข้า",
+      skippedNoAmount: "ข้ามสลิป {{count}} รายการ: อ่านยอดเงินไม่ได้",
       permissionDenied: "ยังไม่ได้รับอนุญาตให้เข้าถึงรูปภาพ โปรดอนุญาตในการตั้งค่า Android แล้วลองสแกนอีกครั้ง",
       permissionBlocked: "การเข้าถึงรูปภาพถูกบล็อก โปรดเปิดการตั้งค่า Android และอนุญาตให้ Nexus เข้าถึงรูปภาพ แล้วลองใหม่",
       permissionUnavailable: "Nexus ไม่สามารถเข้าถึงรูปภาพใน Android ได้ โปรดลองอีกครั้ง หากยังไม่ได้โปรดติดต่อฝ่ายสนับสนุน",
