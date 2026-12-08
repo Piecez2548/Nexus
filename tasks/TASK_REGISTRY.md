@@ -12,7 +12,7 @@ The user reported the whole-device slip scanner was not working, prompting a sco
 
 Validation evidence: `npm run build` passed; `npx vitest run src/features/finance/slipScanner` passed 94 files / 476 tests; focused flow/hooks/media/OCR tests passed 7 files / 38 tests; TopBar/i18n passed 2 files / 13 tests; scoped Oxlint/ESLint passed; `npx cap sync android` passed. Android `assembleDebug` repeatedly failed before task configuration with `java.io.IOException: Unable to establish loopback connection`; no APK or post-change physical scan is claimed. Real-slip OCR accuracy and browser directory behavior remain unverified. Full record: [docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md](../docs/SLIP_SCANNER_SYSTEM_FIX_2026-09-30.md).
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-08
 
 ## Phase 2 visual redesign — 2026-12-07
 
@@ -22,7 +22,8 @@ Validation evidence: `npm run build` passed; `npx vitest run src/features/financ
 | Dashboard layout from the reference image | Done | PR #35 |
 | Shell: profile/XP card, Ctrl/⌘K search, initial avatar | Done | PR #36 |
 | Carry the theme to the remaining pages | Done | PR #37; light/dark checked on main pages |
-| Phone/APK check on the new theme | Planned | |
+| Phone/APK check on the new theme | Done | Nexus Finance installed; checked by the user on 2026-12-08 |
+| Near-black deep purple dark mode | In review | PR #40, `nexusTheme.css` values only |
 
 ## Finance redesign, Phase 0 follow-ups — 2026-12-07
 
@@ -32,7 +33,7 @@ Plan: [docs/redesign/PHASE0_REPORT.md](../docs/redesign/PHASE0_REPORT.md).
 |---|---|---|
 | A — Idle sync stops reloading every store | Done | PR #24 |
 | B — Lazy Dashboard charts and `LazyMotion` | Done | PR #25, PR #28; startup 379 → 354 KB gzip |
-| B — Load only the active language | In review | PR #39, `src/i18n/catalog.ts`; startup ~21 KB gzip less (th) / ~25 KB (en) |
+| B — Load only the active language | Done | PR #39, merged 2026-12-08; `src/i18n/catalog.ts`; startup ~21 KB gzip less (th) / ~25 KB (en) |
 | C — Finance app hides hub menus and panels | Done | PR #26 |
 | D — Merge Finance Dashboard into Dashboard | Won't do | Nexus is a whole-life hub |
 | E — Trim AI Analytics | Won't do | All 13 sections kept |

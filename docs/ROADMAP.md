@@ -1,10 +1,11 @@
 # Roadmap
 
-**Last Updated:** 2026-12-07
+**Last Updated:** 2026-12-08
 
 ### Phase 2 visual redesign (2026-12-07)
 - [x] Navy/violet palette, dashboard layout, shell (profile/XP card, Ctrl/⌘K search) and the remaining pages: PRs #34 to #38, merged 2026-12-08.
-- [ ] **Planned:** check the Android build and the phone on the new theme.
+- [x] Android build and phone check on the new theme: Nexus Finance installed and checked by the user on 2026-12-08.
+- [ ] **In review (PR #40):** dark mode moves from navy to a near-black deep purple, at the user's request.
 
 ### Finance redesign, Phase 0 follow-ups (2026-12-07)
 Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
@@ -13,7 +14,7 @@ Plan and decisions: [redesign/PHASE0_REPORT.md](redesign/PHASE0_REPORT.md).
 - [x] C — Nexus Finance hides the personal hub menus and Dashboard panels; the hub keeps them (PR #26).
 - [x] F — Small finance pages joined into tabbed pages with the shared `PageTabs`: Accounts + Net Worth (PR #29), Categories + Merchants + Recipients (PR #30), Transactions + Favorites (PR #31). The Finance menu went from 13 items to 9; old URLs redirect.
 - [x] The Workouts route map (Leaflet) loads only when a route is shown (PR #32, merged 2026-12-08).
-- [ ] **In review (PR #39):** load only the active language's translations. Startup JS drops by about 21 KB gzip (Thai) / 25 KB (English); the other language loads on switch.
+- [x] Load only the active language's translations (PR #39, merged 2026-12-08). Startup JS drops by about 21 KB gzip (Thai) / 25 KB (English); the other language loads on switch.
 - [x] Phase 2 visual redesign: see the section above.
 - Not doing: D (merge Finance Dashboard into Dashboard), because Nexus is a whole-life hub. E (trim AI Analytics), because all 13 sections stay.
 
