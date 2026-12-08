@@ -429,6 +429,8 @@ export const financeEn = {
   },
   slipScanner: {
     defaultTitle: "Item from slip",
+    transferOutTitle: "Transfer",
+    transferInTitle: "Money received",
     bankSelect: {
       title: "Scan your gallery",
       subtitle: "Scan all photos in one tap, or narrow it down with optional filters.",

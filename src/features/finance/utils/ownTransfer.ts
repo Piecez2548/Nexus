@@ -30,23 +30,37 @@ export function editDistance(a: string, b: string): number {
   return prev[b.length]!;
 }
 
-// True when both names are people (a title or a first name plus surname) and
-// their first names match, allowing one misread character in a name of 5+
-// code points (two in 9+).
-export function isOwnAccountTransfer(payer: string | undefined, payee: string | undefined): boolean {
-  if (!payer || !payee) return false;
-  const payerTokens = nameTokens(payer);
-  const payeeTokens = nameTokens(payee);
-  const payerFirst = payerTokens[0];
-  const payeeFirst = payeeTokens[0];
-  if (!payerFirst || !payeeFirst) return false;
-  if (letterCount(payerFirst) < 3 || letterCount(payeeFirst) < 3) return false;
-  const looksLikePerson = (name: string, tokens: string[]) => PERSON_TITLE.test(name.trim()) || tokens.length >= 2;
-  if (!looksLikePerson(payer, payerTokens) || !looksLikePerson(payee, payeeTokens)) return false;
+// The lower-cased first name (titles dropped), or undefined when it has fewer
+// than 3 letters -- too short to tell people apart.
+export function firstNameKey(name: string | undefined): string | undefined {
+  const first = name ? nameTokens(name)[0] : undefined;
+  if (!first || letterCount(first) < 3) return undefined;
+  return first.toLowerCase();
+}
 
-  const a = payerFirst.toLowerCase();
-  const b = payeeFirst.toLowerCase();
+// First-name keys match, allowing one misread character in a name of 5+ code
+// points (two in 9+).
+export function sameFirstNameKey(a: string, b: string): boolean {
   const longest = Math.max(a.length, b.length);
   const allowed = longest >= 9 ? 2 : longest >= 5 ? 1 : 0;
   return editDistance(a, b) <= allowed;
+}
+
+// OCR sometimes turns a name into a few stray letters ("EE HE"). A name is
+// worth showing only when one of its words has at least 3 letters.
+export function isReadableName(name: string | undefined): boolean {
+  if (!name) return false;
+  return name.split(/\s+/).some((token) => letterCount(token) >= 3);
+}
+
+// True when both names are people (a title or a first name plus surname) and
+// their first names match (see sameFirstNameKey).
+export function isOwnAccountTransfer(payer: string | undefined, payee: string | undefined): boolean {
+  if (!payer || !payee) return false;
+  const a = firstNameKey(payer);
+  const b = firstNameKey(payee);
+  if (!a || !b) return false;
+  const looksLikePerson = (name: string) => PERSON_TITLE.test(name.trim()) || nameTokens(name).length >= 2;
+  if (!looksLikePerson(payer) || !looksLikePerson(payee)) return false;
+  return sameFirstNameKey(a, b);
 }
