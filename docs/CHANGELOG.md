@@ -1,12 +1,17 @@
 # Changelog
 
-## 2026-12-07 — Phase 2 redesign (PRs #34 to #37, in review)
+## 2026-12-07 — Phase 2 redesign (PRs #34 to #38)
 
 - **Palette and cards (#34).** Dark mode moves to deep navy with a violet accent (`#7357ff`). The zinc and brand ramps are remapped in `nexusTheme.css`, so every page picks it up without per-component changes. Summary cards gain trend lines. Light, System and Mono themes are kept.
 - **Dashboard layout (#35).** Greeting hero, an income/expense bar chart with a donut legend, todo due chips, a 7-day habit row and a recent-transactions table. AI tone boxes that were dark-only gain light variants.
 - **Shell (#36).** The sidebar footer shows a profile card with level and XP progress (`SidebarProfileCard`). Ctrl/⌘K focuses the global search, which shows the shortcut hint. The user menu shows an initial avatar.
 - **Remaining pages (#37).** Error boxes in the finance tables and `ErrorState` gain light variants. Light mode darkens dark-tuned status text that has no light variant. `PageTabs` uses the same accent selected style as the sidebar.
-- No data, store or route changes. None of these PRs is merged yet.
+- No data, store or route changes. Merged to `main` on 2026-12-08.
+
+## 2026-12-07 — Workouts loads the map on demand
+
+- The workout route map (Leaflet, about 145 KB) now loads only when a route is shown, through `LazyWorkoutRouteMap`. The Workouts page chunk drops from 190 KB to 37 KB (gzip 55 KB to 10 KB). While the map loads, a placeholder of the same height holds its place.
+- Checked the startup `asyncState` chunk: it is Dexie and the app lock, both needed at startup, so it stays.
 
 ## 2026-12-07 — Favorites moves into Transactions
 
