@@ -13,6 +13,10 @@
 - The workout route map (Leaflet, about 145 KB) now loads only when a route is shown, through `LazyWorkoutRouteMap`. The Workouts page chunk drops from 190 KB to 37 KB (gzip 55 KB to 10 KB). While the map loads, a placeholder of the same height holds its place.
 - Checked the startup `asyncState` chunk: it is Dexie and the app lock, both needed at startup, so it stays.
 
+## 2026-12-07 — Docs sync for the Finance redesign
+
+- Roadmap, Technical Debt, Task Registry, Decisions and the Component Library now record redesign steps A, B, C and F, the shared `PageTabs` component, and what is still Planned (translation split, Phase 2 visual redesign). Docs only; no code changes.
+
 ## 2026-12-07 — Favorites moves into Transactions
 
 - `/transactions` now has two tabs, Transactions and Favorites. The Favorites tab is the existing page unchanged: favorite transactions and the quick-add templates.

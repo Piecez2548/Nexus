@@ -66,6 +66,10 @@ Inferred from multiple converging signals: `languageStore.ts` defaults to `"th"`
 
 Not built and, as of this writing, not planned (see [PROJECT_ARCHITECTURE.md](PROJECT_ARCHITECTURE.md)'s "Future Backend Architecture"). This follows directly from the local-first decision: a single-user, per-device app with optional relay-only sync has no structural need for a server that owns business logic. If ever needed, the service layer (`features/<name>/services/*.ts`) is the pre-identified seam a real API-backed implementation would replace, without requiring changes to any store, hook, or page.
 
+## Why join small finance pages into tabs instead of removing them? (2026-12-07)
+
+The Finance menu had 13 items, several of them small reference pages. Redesign step F joined related pages into one page each with the shared `PageTabs` component (Accounts + Net Worth; Categories + Merchants + Recipients; Transactions + Favorites), which brought the menu down to 9 items. No feature, data or store was removed: each old page is now a tab, the open tab is kept in `?tab=` so links and the back button work, and every old route redirects to its tab. Each step shipped as its own revertible PR (#29, #30, #31). The default tab is imported with its page so the first paint does not wait for a second chunk.
+
 ## Current Status
 
 All decisions above reflect the codebase as it exists today; none are aspirational.
